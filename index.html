@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeleX Pro ইউজার ম্যানুয়াল</title>
+<meta name="description" content="TeleX Pro v2.0.0 — মোবাইল ব্যাংকিং এজেন্ট ও টেলিকম দোকানের সম্পূর্ণ হিসাবের প্রোগ্রাম। শুরু থেকে শেষ পর্যন্ত ছবিসহ বাংলা ইউজার ম্যানুয়াল।">
+<meta name="theme-color" content="#002758">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="img/home-sm.webp" fetchpriority="high">
+<style>
+:root{
+  --navy:#002758; --navy2:#012E66; --green:#02782D; --lime:#66D803;
+  --bg:#F4F6FA; --surface:#FFFFFF; --surface2:#F8FAFC; --text:#111827; --muted:#566173; --border:#E2E8F0;
+  --link:#0B5CC4; --code:#EEF2F7;
+  --in:#15803D; --out:#B91C1C; --warn:#B45309; --info:#1D4ED8;
+  --tip-bg:#ECFDF3; --info-bg:#EFF6FF; --warn-bg:#FFF7ED; --danger-bg:#FEF2F2;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 16px rgba(15,23,42,.06);
+  --radius:14px; --side:290px; --top:64px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1220; --surface:#111A2E; --surface2:#0F1729; --text:#E5EAF3; --muted:#9AA6BA; --border:#22304A;
+    --link:#7DB3FF; --code:#1B2640; --navy:#7DB3FF;
+    --tip-bg:#0E2A1C; --info-bg:#0F1E3A; --warn-bg:#2E1F0C; --danger-bg:#2F1418;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1220; --surface:#111A2E; --surface2:#0F1729; --text:#E5EAF3; --muted:#9AA6BA; --border:#22304A;
+  --link:#7DB3FF; --code:#1B2640; --navy:#7DB3FF;
+  --tip-bg:#0E2A1C; --info-bg:#0F1E3A; --warn-bg:#2E1F0C; --danger-bg:#2F1418;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.75 "Hind Siliguri","SolaimanLipi","Noto Sans Bengali","Nirmala UI",system-ui,sans-serif}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{line-height:1.35;margin:0}
+p{margin:.6em 0}
+b,strong{font-weight:600}
+
+/* top bar */
+.topbar{position:fixed;inset:0 0 auto 0;height:var(--top);z-index:30;display:flex;align-items:center;gap:14px;padding:0 18px;
+  background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border)}
+:root[data-theme="dark"] .topbar{background:rgba(11,18,32,.88)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topbar{background:rgba(11,18,32,.88)}}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;flex:none}
+.brand:hover{text-decoration:none}
+.brand img{height:34px;width:auto}
+.brand .logo-d{display:none}
+:root[data-theme="dark"] .brand .logo-l{display:none} :root[data-theme="dark"] .brand .logo-d{display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand .logo-l{display:none}:root:not([data-theme="light"]) .brand .logo-d{display:block}}
+.brand span{font-weight:600;font-size:15px;color:var(--muted);border-left:1px solid var(--border);padding-left:10px}
+.ver{font:600 12px/1 Inter,system-ui,sans-serif;background:linear-gradient(135deg,#02782D,#66D803);color:#fff;padding:5px 9px;border-radius:99px}
+.search{margin-left:auto;position:relative;width:min(340px,40vw)}
+.search input{width:100%;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);
+  padding:0 12px 0 38px;font:inherit;font-size:15px}
+.search input:focus{outline:2px solid #66D803;outline-offset:1px}
+.search svg{position:absolute;left:11px;top:11px;width:18px;height:18px;color:var(--muted)}
+.icon-btn{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);
+  display:grid;place-items:center;cursor:pointer}
+.icon-btn svg{width:20px;height:20px}
+.menu-btn{display:none}
+
+/* sidebar */
+.sidebar{position:fixed;top:var(--top);bottom:0;left:0;width:var(--side);overflow-y:auto;padding:18px 14px 40px;
+  background:var(--surface);border-right:1px solid var(--border);z-index:20;scrollbar-width:thin}
+.nav-group{margin:18px 10px 6px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--muted);text-transform:uppercase}
+.nav-group:first-child{margin-top:0}
+.sidebar ul{list-style:none;margin:0;padding:0}
+.sidebar a{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:9px;color:var(--text);font-size:15.5px;line-height:1.45}
+.sidebar a::before{content:"";flex:none;width:9px;height:9px;border-radius:3px;background:var(--c,#94A3B8)}
+.sidebar a:hover{background:var(--surface2);text-decoration:none}
+.sidebar a.active{background:color-mix(in srgb,var(--c,#02782D) 14%,transparent);font-weight:600}
+.sidebar li.hide{display:none}
+.no-hit{display:none;padding:10px;color:var(--muted);font-size:14px}
+
+/* main */
+main{margin-left:var(--side);padding:calc(var(--top) + 28px) 40px 60px}
+.wrap{max-width:900px;margin:0 auto}
+section{margin:0 0 56px}
+section > h2{font-size:30px;font-weight:700;margin:0 0 6px}
+h3{font-size:22px;font-weight:600;margin:34px 0 8px;display:flex;align-items:center;gap:10px}
+h3::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--c,var(--green))}
+h4{font-size:18px;font-weight:600;margin:22px 0 4px}
+.lead{font-size:18.5px;color:var(--muted);margin-top:4px}
+
+/* chapter head */
+.ch-head{position:relative;overflow:hidden;border-radius:var(--radius);padding:24px 26px;margin-bottom:22px;color:#fff;
+  background:linear-gradient(120deg,var(--c) 0%,color-mix(in srgb,var(--c) 70%,#000) 100%);box-shadow:var(--shadow)}
+.ch-head::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.10)}
+.ch-head .ico{font-size:30px;width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;margin-bottom:12px}
+.ch-head h2{font-size:28px;color:#fff}
+.ch-head p{margin:6px 0 0;opacity:.95;font-size:17px;max-width:640px}
+.ch-head .path{display:inline-block;margin-top:12px;background:rgba(0,0,0,.22);padding:3px 12px;border-radius:99px;font-size:14.5px}
+.ch-num{font:600 13px/1 Inter,system-ui,sans-serif;opacity:.85;letter-spacing:.06em}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:42px 40px 0;margin-bottom:34px;color:#fff;
+  background:radial-gradient(1200px 400px at 110% -10%,rgba(102,216,3,.45),transparent 60%),linear-gradient(135deg,#002758 0%,#012E66 45%,#02782D 100%)}
+.hero h1{font-size:40px;font-weight:700;margin:6px 0 8px}
+.hero p{font-size:19px;opacity:.95;max-width:640px;margin:0}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:99px;font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:11px;font-weight:600;font-size:16px}
+.btn:hover{text-decoration:none;filter:brightness(1.07)}
+.btn.pri{background:#66D803;color:#0B1B00}
+.btn.sec{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.hero-shot{border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 -6px 40px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-bottom:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 26px}
+.stat{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:24px;font-weight:700}
+.stat span{font-size:14px;opacity:.9}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:18px 0}
+.card{display:block;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;color:var(--text);
+  box-shadow:var(--shadow);border-top:4px solid var(--c,#02782D);transition:transform .15s ease}
+.card:hover{text-decoration:none;transform:translateY(-2px)}
+.card .e{font-size:26px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--c,#02782D) 14%,transparent);margin-bottom:8px}
+.card b{display:block;font-size:17px}
+.card small{display:block;color:var(--muted);font-size:14.5px;line-height:1.5;margin-top:2px}
+
+/* figure */
+.shot{margin:20px 0 26px}
+.shot a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);background:var(--surface);cursor:zoom-in}
+.shot img{width:100%}
+.shot figcaption{font-size:14.5px;color:var(--muted);margin-top:8px;padding-left:12px;border-left:3px solid var(--c,var(--lime))}
+.shots2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.shots2 .shot{margin:10px 0}
+
+/* steps */
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+ol.steps > li{counter-increment:s;position:relative;padding:2px 0 14px 50px;margin:0}
+ol.steps > li::before{content:counter(s,bengali);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;
+  background:var(--c,var(--green));color:#fff;font-weight:700;display:grid;place-items:center;font-size:16px}
+ol.steps > li:not(:last-child)::after{content:"";position:absolute;left:16px;top:38px;bottom:2px;width:2px;background:var(--border)}
+ul.tick{list-style:none;padding:0;margin:10px 0}
+ul.tick li{position:relative;padding-left:28px;margin:6px 0}
+ul.tick li::before{content:"✓";position:absolute;left:4px;top:0;color:var(--in);font-weight:700}
+
+/* callouts */
+.note{display:flex;gap:12px;border-radius:12px;padding:12px 16px;margin:16px 0;border:1px solid var(--border);background:var(--info-bg)}
+.note .i{flex:none;font-size:20px;line-height:1.6}
+.note p{margin:.2em 0}
+.note.tip{background:var(--tip-bg);border-color:color-mix(in srgb,var(--in) 35%,transparent)}
+.note.warn{background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.note.danger{background:var(--danger-bg);border-color:color-mix(in srgb,var(--out) 35%,transparent)}
+.note.info{border-color:color-mix(in srgb,var(--info) 30%,transparent)}
+.result{border-radius:12px;padding:12px 16px;margin:14px 0;background:var(--surface);border:1px dashed var(--border)}
+.result b:first-child{color:var(--in)}
+
+/* tables, kbd, chips */
+.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:9px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+th{background:var(--surface2);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+kbd{font:600 13.5px/1 Inter,system-ui,sans-serif;background:var(--surface);border:1px solid var(--border);border-bottom-width:3px;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.chip{display:inline-block;font-size:14px;font-weight:600;padding:1px 10px;border-radius:99px;color:#fff;background:var(--c,#475569);white-space:nowrap}
+.in{color:var(--in);font-weight:600}.out{color:var(--out);font-weight:600}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+.flow span{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:6px 12px;font-weight:600;border-left:4px solid var(--c,var(--green))}
+.flow i{font-style:normal;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.box h4{margin-top:0}
+details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:0 16px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details summary::after{content:"+";font-size:22px;line-height:1;color:var(--muted)}
+details[open] summary::after{content:"−"}
+details[open]{padding-bottom:10px}
+hr.sep{border:0;border-top:1px solid var(--border);margin:30px 0}
+
+/* footer, top button, lightbox */
+footer{margin-left:var(--side);padding:26px 40px 40px;border-top:1px solid var(--border);color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.totop{position:fixed;right:20px;bottom:20px;z-index:25;opacity:0;pointer-events:none;transition:opacity .2s;
+  width:46px;height:46px;border-radius:50%;border:0;background:var(--green);color:#fff;box-shadow:var(--shadow);cursor:pointer;font-size:20px}
+.totop.show{opacity:1;pointer-events:auto}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,10,20,.88);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer}
+.scrim{display:none}
+
+/* responsive */
+@media (max-width: 1000px){
+  .menu-btn{display:grid}
+  .sidebar{transform:translateX(-100%);transition:transform .2s ease;width:300px;box-shadow:var(--shadow)}
+  body.nav-open .sidebar{transform:none}
+  body.nav-open .scrim{display:block;position:fixed;inset:var(--top) 0 0 0;background:rgba(0,0,0,.35);z-index:15}
+  main,footer{margin-left:0}
+  main{padding:calc(var(--top) + 18px) 16px 40px}
+  footer{padding:22px 16px 36px}
+  .brand span{display:none}
+}
+@media (max-width: 640px){
+  body{font-size:16px}
+  .hero{padding:28px 20px 0}
+  .hero h1{font-size:30px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .shots2,.grid2{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr;gap:10px}
+  .card{padding:12px}
+  .card small{font-size:13.5px}
+  section > h2,.ch-head h2{font-size:24px}
+  .ver{display:none}
+  .search{width:auto;flex:1}
+}
+@media print{.topbar,.sidebar,.totop,footer{display:none}main{margin:0;padding:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+</svg>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="মেনু"><svg><use href="#i-menu"/></svg></button>
+  <a class="brand" href="#top">
+    <img class="logo-l" src="img/logo.webp" width="326" height="96" alt="TeleX Pro">
+    <img class="logo-d" src="img/logo-dark.webp" width="321" height="96" alt="TeleX Pro">
+    <span>ইউজার ম্যানুয়াল</span>
+  </a>
+  <span class="ver">v2.0.0</span>
+  <label class="search"><svg><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="খুঁজুন… যেমন: ক্যাশ আউট, বাকি" autocomplete="off" aria-label="ম্যানুয়ালে খুঁজুন"></label>
+  <button class="icon-btn" id="themeBtn" aria-label="ডার্ক / লাইট মোড"><svg><use href="#i-moon"/></svg></button>
+</header>
+
+<nav class="sidebar" id="sidebar" aria-label="অধ্যায়">
+<p class="nav-group">শুরু করুন</p><ul>
+<li><a href="#intro" style="--c:#02782D">শুরুতে: TeleX Pro কী</a></li>
+<li><a href="#features" style="--c:#0369A1">সব কাজ এক নজরে</a></li>
+<li><a href="#quick" style="--c:#66D803">৫ মিনিটে শুরু</a></li>
+<li><a href="#install" style="--c:#002758">ইনস্টল ও প্রথমবার খোলা</a></li>
+<li><a href="#setup" style="--c:#02782D">সেটআপ উইজার্ড</a></li>
+<li><a href="#login" style="--c:#012E66">লগইন ও পিন</a></li>
+</ul>
+<p class="nav-group">প্রতিদিনের ব্যবহার</p><ul>
+<li><a href="#home" style="--c:#02782D">হোম পাতা (ড্যাশবোর্ড)</a></li>
+<li><a href="#basics" style="--c:#15803D">এন্ট্রি দেওয়ার নিয়ম</a></li>
+</ul>
+<p class="nav-group">কাজ ও বিক্রি</p><ul>
+<li><a href="#mfs" style="--c:#E2136E">মোবাইল ব্যাংকিং</a></li>
+<li><a href="#flexi" style="--c:#0369A1">ফ্লেক্সিলোড ও প্যাকেজ</a></li>
+<li><a href="#items" style="--c:#0F766E">কার্ড, এক্সেসরিজ, ইলেকট্রনিক্স, সিম</a></li>
+<li><a href="#service" style="--c:#B45309">মোবাইল সার্ভিসিং</a></li>
+<li><a href="#comp" style="--c:#4338CA">কম্পিউটার কাজ</a></li>
+<li><a href="#photo" style="--c:#475569">ফটোকপি</a></li>
+<li><a href="#bill" style="--c:#A16207">বিল পরিশোধ</a></li>
+<li><a href="#remit" style="--c:#115E59">রেমিট্যান্স</a></li>
+</ul>
+<p class="nav-group">টাকা ও খাতা</p><ul>
+<li><a href="#ledger" style="--c:#BE123C">গ্রাহক বাকি</a></li>
+<li><a href="#supplier" style="--c:#4D7C0F">সাপ্লায়ার</a></li>
+<li><a href="#expense" style="--c:#7C2D12">খরচ ও মালিকের টাকা</a></li>
+<li><a href="#transfer" style="--c:#1D4ED8">টাকা স্থানান্তর / ব্যালান্স কেনা</a></li>
+<li><a href="#closing" style="--c:#475569">দিন শেষের হিসাব</a></li>
+</ul>
+<p class="nav-group">রিপোর্ট ও সেটিংস</p><ul>
+<li><a href="#reports" style="--c:#1E3A8A">রিপোর্ট</a></li>
+<li><a href="#print" style="--c:#475569">রসিদ, প্রিন্ট ও PDF</a></li>
+<li><a href="#settings" style="--c:#475569">সেটিংস</a></li>
+<li><a href="#backup" style="--c:#4338CA">ব্যাকআপ ও নতুন বছর</a></li>
+<li><a href="#license" style="--c:#B45309">লাইসেন্স ও নবায়ন</a></li>
+<li><a href="#demo" style="--c:#B91C1C">ডেমো কপি</a></li>
+</ul>
+<p class="nav-group">সাহায্য</p><ul>
+<li><a href="#faq" style="--c:#0369A1">সাধারণ প্রশ্ন ও সমস্যা</a></li>
+<li><a href="#glossary" style="--c:#566173">শব্দের অর্থ</a></li>
+<li><a href="#support" style="--c:#02782D">সাপোর্ট</a></li>
+</ul>
+<p class="no-hit" id="noHit">কিছু পাওয়া যায়নি। অন্য শব্দ লিখে দেখুন।</p>
+</nav>
+<div class="scrim" id="scrim"></div>
+
+<main id="top"><div class="wrap">
+
+<section id="intro" data-nav="শুরুতে: TeleX Pro কী" data-group="শুরু করুন" data-color="#02782D">
+  <div class="hero">
+    <span class="tag">TeleX Pro v2.0.0 · ইউজার ম্যানুয়াল</span>
+    <h1>দোকানের সব হিসাব, এক জায়গায়</h1>
+    <p>বিকাশ-নগদ-রকেট-উপায় এজেন্ট আর টেলিকম দোকানের সম্পূর্ণ হিসাবের প্রোগ্রাম। এই ম্যানুয়ালে শুরু থেকে শেষ পর্যন্ত প্রতিটি পর্দা ছবিসহ সহজ বাংলায় বোঝানো হয়েছে।</p>
+    <div class="cta">
+      <a class="btn pri" href="#quick">▶ ৫ মিনিটে শুরু করুন</a>
+      <a class="btn sec" href="#features">সব কাজের তালিকা</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>১৫+</b><span>ধরনের কাজ</span></div>
+      <div class="stat"><b>১১</b><span>ধরনের রিপোর্ট</span></div>
+      <div class="stat"><b>১০</b><span>ওয়ালেট ও অপারেটর</span></div>
+      <div class="stat"><b>১০০%</b><span>বাংলায়</span></div>
+    </div>
+    <div class="hero-shot"><img src="img/home-sm.webp" srcset="img/home-sm.webp 760w, img/home.webp 1366w" sizes="(min-width: 1180px) 820px, 90vw" width="1366" height="693" alt="TeleX Pro ড্যাশবোর্ড" fetchpriority="high"></div>
+  </div>
+
+  <h3>TeleX Pro কী?</h3>
+  <p><b>TeleX Pro</b> একটি Microsoft Excel ভিত্তিক (.xlsm) প্রোগ্রাম, যা বাংলাদেশের মোবাইল ব্যাংকিং এজেন্ট ও টেলিকম দোকানের জন্য বানানো। ক্যাশ ইন, ক্যাশ আউট, সেন্ড মানি, ফ্লেক্সিলোড, কার্ড-এক্সেসরিজ-ইলেকট্রনিক্স-সিম বিক্রি, মোবাইল সার্ভিসিং, কম্পিউটার কাজ, ফটোকপি, বিল পরিশোধ, রেমিট্যান্স, গ্রাহকের বাকি, সাপ্লায়ার, খরচ ও দিন শেষের ক্যাশ মেলানো — সবকিছুর হিসাব এক ফাইলে।</p>
+  <ul class="tick">
+    <li>সব লেখা সহজ বাংলায়, বড় রঙিন বোতাম — দোকানদার ৫ মিনিটেই শিখে নিতে পারেন।</li>
+    <li>কমিশন, লাভ, ব্যালান্স, বাকি ও স্টক প্রোগ্রাম নিজে হিসাব করে; আপনি শুধু নম্বর আর টাকা লিখবেন।</li>
+    <li>মালিক ও কর্মচারী আলাদা পিন দিয়ে ঢোকেন; কে কী করেছেন সব লেখা থাকে।</li>
+    <li>ইন্টারনেট ছাড়াই চলে। লাইসেন্সের মেয়াদ শেষ হলেও আপনার তথ্য কখনো আটকে যায় না।</li>
+  </ul>
+
+  <h3>কী কী লাগবে</h3>
+  <div class="tbl"><table>
+    <tr><th>জিনিস</th><th>বিবরণ</th></tr>
+    <tr><td>কম্পিউটার</td><td>Windows 10 বা 11</td></tr>
+    <tr><td>Excel</td><td>Excel 2016, 2019, 2021 বা Microsoft 365 (৩২ বা ৬৪-বিট)</td></tr>
+    <tr><td>স্ক্রিন</td><td>১৩৬৬×৭৬৮ বা বড়। বড় স্ক্রিনে পপআপ নিজে থেকে বড় হয়।</td></tr>
+    <tr><td>ইন্টারনেট</td><td>শুধু লাইসেন্স সক্রিয় করতে ও ৭ দিনে একবার যাচাইয়ের জন্য</td></tr>
+    <tr><td>প্রিন্টার (ঐচ্ছিক)</td><td>A4, অথবা থার্মাল ৮০ মিমি / ৫৮ মিমি রসিদ প্রিন্টার</td></tr>
+  </table></div>
+</section>
+
+<section id="features" data-nav="সব কাজ এক নজরে" data-group="শুরু করুন" data-color="#0369A1">
+  <h2>সব কাজ এক নজরে</h2>
+  <p class="lead">যে কাজের সম্পর্কে জানতে চান, তার কার্ডে চাপুন।</p>
+  <div class="cards">
+    <a class="card" href="#mfs" style="--c:#E2136E"><span class="e">💸</span><b>মোবাইল ব্যাংকিং</b><small>বিকাশ, নগদ, রকেট, উপায়: ক্যাশ ইন, আউট, সেন্ড মানি</small></a>
+    <a class="card" href="#flexi" style="--c:#0369A1"><span class="e">📶</span><b>ফ্লেক্সিলোড</b><small>রিচার্জ, প্যাকেজ, ব্যালান্স কেনা</small></a>
+    <a class="card" href="#items" style="--c:#0F766E"><span class="e">🛒</span><b>কার্ড, এক্সেসরিজ, ইলেকট্রনিক্স, সিম</b><small>স্টক, বিক্রি, IMEI, ওয়ারেন্টি, কিস্তি</small></a>
+    <a class="card" href="#service" style="--c:#B45309"><span class="e">🔧</span><b>মোবাইল সার্ভিসিং</b><small>জব কার্ড, অগ্রিম, ডেলিভারি</small></a>
+    <a class="card" href="#comp" style="--c:#4338CA"><span class="e">💻</span><b>কম্পিউটার কাজ</b><small>কম্পোজ, প্রিন্ট, অনলাইন আবেদন</small></a>
+    <a class="card" href="#photo" style="--c:#475569"><span class="e">🖨️</span><b>ফটোকপি</b><small>মাপ, রঙ, পাতা — রেট নিজে বসে</small></a>
+    <a class="card" href="#bill" style="--c:#A16207"><span class="e">🧾</span><b>বিল পরিশোধ</b><small>বিদ্যুৎ, গ্যাস, পানি, ইন্টারনেট</small></a>
+    <a class="card" href="#remit" style="--c:#115E59"><span class="e">🌍</span><b>রেমিট্যান্স</b><small>বিদেশ থেকে আসা ও পাঠানো</small></a>
+    <a class="card" href="#ledger" style="--c:#BE123C"><span class="e">📒</span><b>গ্রাহক বাকি</b><small>বাকির খাতা, তাগাদা, কিস্তি</small></a>
+    <a class="card" href="#supplier" style="--c:#4D7C0F"><span class="e">🚚</span><b>সাপ্লায়ার</b><small>দেনা ও টাকা দেওয়া</small></a>
+    <a class="card" href="#expense" style="--c:#7C2D12"><span class="e">💰</span><b>খরচ ও মালিকের টাকা</b><small>দোকানের খরচ, মূলধন</small></a>
+    <a class="card" href="#transfer" style="--c:#1D4ED8"><span class="e">🔁</span><b>টাকা স্থানান্তর</b><small>ক্যাশ ↔ ওয়ালেট ↔ ব্যাংক</small></a>
+    <a class="card" href="#closing" style="--c:#0F172A"><span class="e">🔒</span><b>দিন শেষ</b><small>নোট গুনে ক্যাশ মেলানো</small></a>
+    <a class="card" href="#reports" style="--c:#1E3A8A"><span class="e">📊</span><b>রিপোর্ট ও প্রিন্ট</b><small>১১ ধরনের রিপোর্ট, রসিদ, PDF</small></a>
+    <a class="card" href="#settings" style="--c:#475569"><span class="e">⚙️</span><b>সেটিংস</b><small>দোকান, কর্মচারী, রেট, প্রিন্ট</small></a>
+    <a class="card" href="#license" style="--c:#B45309"><span class="e">🔑</span><b>লাইসেন্স</b><small>সক্রিয় করা ও নবায়ন</small></a>
+  </div>
+</section>
+
+<section id="quick" data-nav="৫ মিনিটে শুরু" data-group="শুরু করুন" data-color="#66D803">
+  <h2>৫ মিনিটে শুরু</h2>
+  <p class="lead">প্রথম দিনের জন্য এটুকু জানলেই যথেষ্ট। বিস্তারিত পরের অধ্যায়গুলোতে।</p>
+  <ol class="steps" style="--c:#02782D">
+    <li><b>ফাইল খুলুন।</b> ফাইলে ডাবল ক্লিক করুন। উপরে হলুদ দাগে <b>Enable Content</b> এলে চাপুন। প্রথমবার <a href="#setup">সেটআপ উইজার্ড</a> আসবে — ২-৩ মিনিটে শেষ।</li>
+    <li><b>লগইন করুন।</b> নিজের নামের বোতামে চাপুন, ৪ অঙ্কের পিন দিন। <a href="#login">বিস্তারিত</a></li>
+    <li><b>হোম পাতা দেখুন।</b> আজকের বিক্রি, লাভ, ক্যাশ আর সব ওয়ালেটের ব্যালান্স এক নজরে। <a href="#home">বিস্তারিত</a></li>
+    <li><b>এন্ট্রি দিন।</b> বাঁ পাশের মেনু বা "দ্রুত কাজ" বোতাম থেকে কাজ বাছুন, টাকা ও নম্বর লিখুন, <kbd>Ctrl</kbd>+<kbd>S</kbd> চাপুন।</li>
+    <li><b>দিন শেষে ক্যাশ মেলান।</b> <a href="#closing">দিন শেষ</a> → নোট গুনে লিখুন → দিন বন্ধ করুন → মালিককে WhatsApp।</li>
+  </ol>
+  <div class="tbl"><table>
+    <tr><th>কী করতে চান</th><th>কোথায় যাবেন</th></tr>
+    <tr><td>বিকাশ/নগদ ক্যাশ ইন বা আউট</td><td><b>মোবাইল ব্যাংকিং</b> → ওয়ালেট → ধরন → মোবাইল নম্বর → টাকা → সংরক্ষণ</td></tr>
+    <tr><td>রিচার্জ</td><td><b>ফ্লেক্সিলোড</b> → নম্বর দিলেই অপারেটর নিজে বাছাই হয় → টাকা → সংরক্ষণ</td></tr>
+    <tr><td>কিছু বিক্রি</td><td><b>কার্ড / এক্সেসরিজ / ইলেকট্রনিক্স / সিম</b> → বিক্রি → পণ্য → তালিকায় যোগ → সংরক্ষণ</td></tr>
+    <tr><td>মোবাইল মেরামত</td><td><b>মোবাইল সার্ভিসিং</b> → নতুন সার্ভিস জমা</td></tr>
+    <tr><td>কেউ বাকি নিল / দিল</td><td><b>গ্রাহক বাকি</b> → বাকি দেওয়া / বাকি আদায়</td></tr>
+    <tr><td>দোকানের খরচ</td><td><b>খরচ</b> → খাত → টাকা → সংরক্ষণ</td></tr>
+  </table></div>
+</section>
+
+<section id="install" data-nav="ইনস্টল ও প্রথমবার খোলা" data-group="শুরু করুন" data-color="#002758">
+  <div class="ch-head" style="--c:#002758"><div class="ico">📦</div><span class="ch-num">অধ্যায় ১</span><h2>ইনস্টল ও প্রথমবার খোলা</h2>
+    <p>TeleX Pro আলাদা করে ইনস্টল করতে হয় না — এটি একটি Excel ফাইল। শুধু ফন্ট বসানো আর ম্যাক্রো চালু করা লাগে।</p></div>
+
+  <h3>১. ফন্ট বসান (একবারই)</h3>
+  <p>প্রোগ্রামের সুন্দর বাংলা লেখার জন্য <b>SolaimanLipi</b> (বাংলা) আর <b>Inter</b> (ইংরেজি ও সংখ্যা) ফন্ট লাগে। রিলিজ ফোল্ডারে <code>Fonts</code> ফোল্ডার ও <code>Install_Fonts.bat</code> দেওয়া আছে।</p>
+  <ol class="steps" style="--c:#002758">
+    <li>Excel বন্ধ রাখুন।</li>
+    <li><code>Install_Fonts.bat</code> ফাইলে ডাবল ক্লিক করুন। এক ক্লিকেই সব ফন্ট বসে যাবে (অ্যাডমিন লাগে না)।</li>
+    <li>এরপর TeleX Pro ফাইল খুলুন।</li>
+  </ol>
+  <div class="note info"><span class="i">ℹ️</span><div><p>ফন্ট না বসালেও প্রোগ্রাম চলবে — তখন Windows-এর নিজের বাংলা ফন্ট (Nirmala UI) দিয়ে লেখা দেখাবে।</p></div></div>
+
+  <h3>২. ফাইল খুলুন ও ম্যাক্রো চালু করুন</h3>
+  <ol class="steps" style="--c:#002758">
+    <li>ফাইলটি (যেমন <code>TeleX_Pro_v2.0.0.xlsm</code>) কম্পিউটারের কোনো স্থায়ী ফোল্ডারে রাখুন, যেমন <code>Documents\TeleX Pro</code>। ডেস্কটপ বা পেনড্রাইভ থেকে সরাসরি চালাবেন না।</li>
+    <li>ফাইলে ডাবল ক্লিক করুন।</li>
+    <li>উপরে হলুদ দাগে <b>Enable Content</b> (কন্টেন্ট চালু করুন) এলে চাপুন।</li>
+    <li>লাল দাগে "Microsoft has blocked macros" এলে: ফাইল বন্ধ করুন → ফাইলে রাইট ক্লিক → <b>Properties</b> → নিচে <b>Unblock</b> টিক দিন → OK → আবার খুলুন।</li>
+  </ol>
+  <div class="note warn"><span class="i">⚠️</span><div><p>ম্যাক্রো বন্ধ থাকলে হোম পাতায় শুধু নির্দেশনা দেখাবে, কোনো বোতাম কাজ করবে না। উপরের ধাপগুলো মেনে চালু করুন।</p></div></div>
+</section>
+
+<section id="setup" data-nav="সেটআপ উইজার্ড" data-group="শুরু করুন" data-color="#02782D">
+  <div class="ch-head" style="--c:#02782D"><div class="ico">🧭</div><span class="ch-num">অধ্যায় ২</span><h2>সেটআপ উইজার্ড (প্রথমবার)</h2>
+    <p>প্রথমবার ফাইল খুললে ৫ ধাপের একটি উইজার্ড আসে। উপরে "ধাপ ১ / ৫" দেখে বুঝবেন কোথায় আছেন।</p></div>
+  <figure class="shot"><a href="img/setup-0.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/setup-0-sm.webp" srcset="img/setup-0-sm.webp 760w, img/setup-0.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="স্বাগতম পাতা — &quot;শুরু করি&quot; চাপলে উইজার্ড শুরু হয়"></a><figcaption>স্বাগতম পাতা — "শুরু করি" চাপলে উইজার্ড শুরু হয়</figcaption></figure>
+  <ol class="steps" style="--c:#02782D">
+    <li><b>ধাপ ১ — লাইসেন্স:</b> GeckoX থেকে পাওয়া লাইসেন্স কী লিখে সক্রিয় করুন (ইন্টারনেট লাগবে)। কী না থাকলে "পরে" চাপুন; তখন নতুন এন্ট্রি দেওয়া যাবে না, শুধু দেখা যাবে।</li>
+    <li><b>ধাপ ২ — দোকানের তথ্য:</b> দোকানের নাম, মালিকের নাম, মোবাইল, ঠিকানা। এগুলো রসিদে ছাপা হবে।</li>
+    <li><b>ধাপ ৩ — চালু কাজ:</b> আপনার দোকানে যে কাজগুলো হয় শুধু সেগুলোতে টিক দিন। বাকিগুলো কোথাও দেখাবে না (পরে সেটিংস থেকে চালু করা যায়)।</li>
+    <li><b>ধাপ ৪ — শুরুর ব্যালান্স:</b> এখন ক্যাশে, বিকাশে, নগদে, জিপিতে … কত টাকা আছে লিখুন। না থাকলে খালি রাখুন।</li>
+    <li><b>ধাপ ৫ — মালিক ও পিন:</b> মালিকের নাম ও ৪ অঙ্কের পিন দুবার দিন। কর্মচারী থাকলে তার নাম ও পিন দিন। তারপর <b>সেটআপ শেষ করুন</b>।</li>
+  </ol>
+  <div class="shots2">
+    <figure class="shot"><a href="img/setup-1.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/setup-1-sm.webp" srcset="img/setup-1-sm.webp 760w, img/setup-1.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="ধাপ ১ — লাইসেন্স কী"></a><figcaption>ধাপ ১ — লাইসেন্স কী</figcaption></figure>
+    <figure class="shot"><a href="img/setup-2.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/setup-2-sm.webp" srcset="img/setup-2-sm.webp 760w, img/setup-2.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="ধাপ ২ — দোকানের তথ্য"></a><figcaption>ধাপ ২ — দোকানের তথ্য</figcaption></figure>
+    <figure class="shot"><a href="img/setup-3.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/setup-3-sm.webp" srcset="img/setup-3-sm.webp 760w, img/setup-3.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="ধাপ ৩ — কোন কাজগুলো চালু"></a><figcaption>ধাপ ৩ — কোন কাজগুলো চালু</figcaption></figure>
+    <figure class="shot"><a href="img/setup-4.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/setup-4-sm.webp" srcset="img/setup-4-sm.webp 760w, img/setup-4.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="ধাপ ৪ — শুরুর ব্যালান্স"></a><figcaption>ধাপ ৪ — শুরুর ব্যালান্স</figcaption></figure>
+  </div>
+  <figure class="shot"><a href="img/setup-5.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/setup-5-sm.webp" srcset="img/setup-5-sm.webp 760w, img/setup-5.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="ধাপ ৫ — মালিকের নাম ও পিন"></a><figcaption>ধাপ ৫ — মালিকের নাম ও পিন</figcaption></figure>
+  <div class="note tip"><span class="i">💡</span><div><p>শুরুর ব্যালান্স ঠিকভাবে দিলে প্রথম দিন থেকেই ক্যাশ ও ওয়ালেটের হিসাব মোবাইলের সাথে মিলবে। পরে কিছু ভুল হলে <a href="#mfs-recon">ওয়ালেট ব্যালান্স মেলানো</a> দিয়ে ঠিক করা যায়।</p></div></div>
+</section>
+
+<section id="login" data-nav="লগইন ও পিন" data-group="শুরু করুন" data-color="#012E66">
+  <div class="ch-head" style="--c:#012E66"><div class="ico">🔐</div><span class="ch-num">অধ্যায় ৩</span><h2>লগইন ও পিন</h2>
+    <p>প্রতিদিন সকালে নিজের নাম বেছে ৪ অঙ্কের পিন দিয়ে ঢুকুন।</p></div>
+  <figure class="shot"><a href="img/login.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/login-sm.webp" srcset="img/login-sm.webp 760w, img/login.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="লগইন পর্দা — লোগো, দোকানের নাম, &quot;কে কাজ করছেন?&quot;, ব্যবহারকারীর বোতাম ও বড় সংখ্যার প্যাড"></a><figcaption>লগইন পর্দা — লোগো, দোকানের নাম, "কে কাজ করছেন?", ব্যবহারকারীর বোতাম ও বড় সংখ্যার প্যাড</figcaption></figure>
+  <ol class="steps" style="--c:#012E66">
+    <li>"কে কাজ করছেন?" — নিজের নামের সবুজ বোতামে চাপুন।</li>
+    <li>পর্দার বড় প্যাডে বা কিবোর্ডে ৪ অঙ্কের পিন দিন। প্রতিটি অঙ্কে একটি গোল ঘর ভরে যায়।</li>
+    <li>✓ বোতাম বা <kbd>Enter</kbd> চাপুন। ভুল হলে ← দিয়ে মুছুন।</li>
+  </ol>
+  <div class="grid2">
+    <div class="box"><h4>🔒 নিরাপত্তা</h4><p>ভুল পিন ৫ বার দিলে কিছুক্ষণ অপেক্ষা করতে হয়। অনেকক্ষণ কাজ না করলে পর্দা নিজে লক হয় (কত মিনিট — সেটিংসে ঠিক করা যায়)।</p></div>
+    <div class="box"><h4>👥 মালিক ও কর্মচারী</h4><p>কর্মচারী শুধু এন্ট্রি দিতে পারেন। বাতিল, রেট বদল, লাভ দেখা ও সেটিংস — মালিকের অনুমতিতে।</p></div>
+  </div>
+  <p><b>লগআউট:</b> বাঁ পাশের মেনুতে <b>সেটিংস</b> → <b>লগআউট</b>। নিশ্চিত করতে বলবে।</p>
+  <figure class="shot"><a href="img/dialog-confirm.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/dialog-confirm-sm.webp" srcset="img/dialog-confirm-sm.webp 760w, img/dialog-confirm.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="693" loading="lazy" decoding="async" alt="নিশ্চিত করার বার্তা — &quot;আপনি কি লগআউট করতে চান?&quot; হ্যাঁ / না"></a><figcaption>নিশ্চিত করার বার্তা — "আপনি কি লগআউট করতে চান?" হ্যাঁ / না</figcaption></figure>
+  <div class="note danger"><span class="i">🚫</span><div><p>পিন কাউকে বলবেন না। প্রত্যেক কর্মচারীর আলাদা পিন দিন, যাতে কে কোন এন্ট্রি দিয়েছেন তা রিপোর্টে বোঝা যায়।</p></div></div>
+</section>
+
+<section id="home" data-nav="হোম পাতা (ড্যাশবোর্ড)" data-group="প্রতিদিনের ব্যবহার" data-color="#02782D">
+  <div class="ch-head" style="--c:#02782D"><div class="ico">🏠</div><span class="ch-num">অধ্যায় ৪</span><h2>হোম পাতা (ড্যাশবোর্ড)</h2>
+    <p>লগইন করলেই এই পাতা। দোকানের আজকের পুরো অবস্থা এক নজরে, আর সব কাজে যাওয়ার পথ।</p></div>
+  <figure class="shot"><a href="img/home.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/home-sm.webp" srcset="img/home-sm.webp 760w, img/home.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="হোম পাতা — বাঁয়ে নেভি মেনু, উপরে দোকানের নাম-তারিখ-খোঁজা-ঘণ্টা, মাঝে আজকের হিসাব ও ব্যালান্স কার্ড"></a><figcaption>হোম পাতা — বাঁয়ে নেভি মেনু, উপরে দোকানের নাম-তারিখ-খোঁজা-ঘণ্টা, মাঝে আজকের হিসাব ও ব্যালান্স কার্ড</figcaption></figure>
+
+  <h3 style="--c:#002758">পাতার অংশগুলো</h3>
+  <div class="tbl"><table>
+    <tr><th>অংশ</th><th>কী দেখায় / কী করে</th></tr>
+    <tr><td><b>বাঁয়ের মেনু</b></td><td>লোগো, লাইসেন্স, <b>ড্যাশবোর্ড</b>, তারপর সব কাজের নাম (মোবাইল ব্যাংকিং, ফ্লেক্সিলোড, কার্ড বিক্রি …), <b>দিন শেষ</b>, <b>রিপোর্ট</b>, <b>ব্যাকআপ</b>, <b>সেটিংস</b> আর নিচে কে লগইন করেছেন। যেকোনো নামে চাপলে সেই কাজের মেনু খোলে।</td></tr>
+    <tr><td><b>উপরের সারি</b></td><td>দোকানের নাম, আজকের তারিখ, <b>খুঁজুন…</b> ঘর (সব এন্ট্রি খোঁজা) আর 🔔 <b>ঘণ্টা</b> (সতর্কবার্তা; লাল বিন্দুতে সংখ্যা)।</td></tr>
+    <tr><td><b>আজকের হিসাব</b></td><td>৪টি কার্ড: <b>আজকের বিক্রি</b> (কয়টি এন্ট্রি ও ১৪ দিনের ছোট গ্রাফ), <b>আজকের লাভ</b> (নিচে আজকের খরচ), <b>ক্যাশ (ড্রয়ারে)</b>, আর <b>আজ বাকি দেওয়া / আদায়</b>। বিক্রি বা লাভের কার্ডে চাপলে আজকের সারসংক্ষেপ রিপোর্ট।</td></tr>
+    <tr><td><b>হিসাবের ব্যালান্স</b></td><td>বিকাশ, নগদ, রকেট, উপায়, জিপি, রবি, বাংলালিংক, এয়ারটেল, টেলিটক, স্কিটো ও ব্যাংক — প্রত্যেকটির লোগোসহ কার্ডে এখনকার ব্যালান্স। ব্যালান্স কম হলে লাল লেখা ও সতর্ক চিহ্ন। কার্ডে চাপলে সেই হিসাবের খাতা।</td></tr>
+  </table></div>
+  <figure class="shot"><a href="img/balances.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/balances-sm.webp" srcset="img/balances-sm.webp 760w, img/balances.webp 1100w" sizes="(min-width: 1180px) 860px, 94vw" width="1100" height="1148" loading="lazy" decoding="async" alt="হিসাবের ব্যালান্স — প্রতিটি ওয়ালেট ও অপারেটর নিজের রঙ ও লোগোতে"></a><figcaption>হিসাবের ব্যালান্স — প্রতিটি ওয়ালেট ও অপারেটর নিজের রঙ ও লোগোতে</figcaption></figure>
+
+  <h3 style="--c:#B45309">দ্রুত কাজ, সতর্কবার্তা ও সাম্প্রতিক এন্ট্রি</h3>
+  <p>পাতা একটু নিচে নামালে পাবেন:</p>
+  <ul class="tick">
+    <li><b>দ্রুত কাজ:</b> ক্যাশ ইন, ক্যাশ আউট, সেন্ড মানি, ফ্লেক্সিলোড, বিল পরিশোধ, বাকি আদায়, খরচ, দিন শেষ — এক ক্লিকে সরাসরি এন্ট্রির পর্দা।</li>
+    <li><b>সতর্কবার্তা:</b> কোনো হিসাবে ব্যালান্স কম, পণ্যের স্টক কম, সার্ভিসের ফোন তৈরি বা দেরি, কিস্তির তারিখ পেরিয়েছে, ৩০ দিনের বেশি পুরনো বাকি, রেমিট্যান্স এখনো দেওয়া হয়নি, গতকালের দিন শেষ হয়নি, ৩ দিনের বেশি ব্যাকআপ নেই। কিছু না থাকলে "সব ঠিক আছে"। বার্তায় চাপলে সংশ্লিষ্ট কাজ খোলে।</li>
+    <li><b>সাম্প্রতিক এন্ট্রি:</b> শেষ ১০টি এন্ট্রি — সময়, কাজ (রঙিন চিহ্ন), বিবরণ ও টাকা। চাপলে এন্ট্রি দেখা, প্রিন্ট, WhatsApp বা বাতিল।</li>
+  </ul>
+  <figure class="shot"><a href="img/home-panels.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/home-panels-sm.webp" srcset="img/home-panels-sm.webp 760w, img/home-panels.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="দ্রুত কাজের বোতাম, সতর্কবার্তা ও সাম্প্রতিক এন্ট্রি"></a><figcaption>দ্রুত কাজের বোতাম, সতর্কবার্তা ও সাম্প্রতিক এন্ট্রি</figcaption></figure>
+  <div class="shots2">
+    <figure class="shot"><a href="img/alerts.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/alerts-sm.webp" srcset="img/alerts-sm.webp 760w, img/alerts.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="🔔 ঘণ্টায় চাপলে সব সতর্কবার্তা টাইল আকারে; টাইলে চাপলে সেই কাজ"></a><figcaption>🔔 ঘণ্টায় চাপলে সব সতর্কবার্তা টাইল আকারে; টাইলে চাপলে সেই কাজ</figcaption></figure>
+    <figure class="shot"><a href="img/msg-success.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/msg-success-sm.webp" srcset="img/msg-success-sm.webp 760w, img/msg-success.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="693" loading="lazy" decoding="async" alt="সতর্কবার্তা না থাকলে &quot;সফল — সব ঠিক আছে&quot;"></a><figcaption>সতর্কবার্তা না থাকলে "সফল — সব ঠিক আছে"</figcaption></figure>
+  </div>
+
+  <h3 style="--c:#1D4ED8">ব্যবসার গ্রোথ ও হিসাব (চার্ট)</h3>
+  <p>পাতার নিচে ৫টি চার্ট, সব সংখ্যা বাংলায়:</p>
+  <div class="grid2">
+    <div class="box"><h4>📊 লাভ-ক্ষতি (গত মাস বনাম এই মাস)</h4><p>বিক্রি, মোট লাভ, খরচ ও নিট লাভ পাশাপাশি, একই মাপে — তুলনা সহজ।</p></div>
+    <div class="box"><h4>📈 প্রতিদিনের বিক্রি</h4><p>এই মাস (সবুজ) বনাম গত মাস (ধূসর), দিনে দিনে।</p></div>
+    <div class="box"><h4>📅 গত ৬ মাস</h4><p>প্রতি মাসের বিক্রি ও নিট লাভ।</p></div>
+    <div class="box"><h4>🧩 কোন কাজ থেকে কত আয়</h4><p>এই মাসে ফ্লেক্সিলোড, ফটোকপি, কম্পিউটার কাজ … কোনটা থেকে কত।</p></div>
+  </div>
+  <div class="box" style="margin-top:14px"><h4>🍩 মোবাইল ব্যাংকিং লেনদেন</h4><p>এই মাসে বিকাশ, নগদ, রকেট, উপায়ে কত টাকার লেনদেন — ডোনাট চার্টে।</p></div>
+  <figure class="shot"><a href="img/home-charts.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/home-charts-sm.webp" srcset="img/home-charts-sm.webp 760w, img/home-charts.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="হোম পাতার চার্ট — লাভ-ক্ষতি, প্রতিদিনের বিক্রি, ৬ মাস, কাজভিত্তিক আয় ও ওয়ালেটভিত্তিক লেনদেন"></a><figcaption>হোম পাতার চার্ট — লাভ-ক্ষতি, প্রতিদিনের বিক্রি, ৬ মাস, কাজভিত্তিক আয় ও ওয়ালেটভিত্তিক লেনদেন</figcaption></figure>
+  <div class="note info"><span class="i">ℹ️</span><div><p>লাভের কার্ড ও লাভের চার্ট শুধু মালিক বা মালিক যে কর্মচারীকে অনুমতি দিয়েছেন তিনি দেখেন।</p></div></div>
+  <p>পাতার একেবারে নিচে: © GeckoX, সাপোর্টের ই-মেইল, ভার্সন ও <b>সাহায্য</b>। <b>TeleX Pro সম্পর্কে</b> পর্দায় লাইসেন্স দেখা, এখনই যাচাই, নবায়ন ও সাহায্যের বোতাম আছে।</p>
+  <div class="shots2">
+    <figure class="shot"><a href="img/about.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/about-sm.webp" srcset="img/about-sm.webp 760w, img/about.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="TeleX Pro সম্পর্কে — লাইসেন্স, যাচাই, নবায়ন, সাপোর্ট ও সাহায্য"></a><figcaption>TeleX Pro সম্পর্কে — লাইসেন্স, যাচাই, নবায়ন, সাপোর্ট ও সাহায্য</figcaption></figure>
+    <figure class="shot"><a href="img/help.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/help-sm.webp" srcset="img/help-sm.webp 760w, img/help.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="সাহায্য পর্দা"></a><figcaption>সাহায্য পর্দা</figcaption></figure>
+  </div>
+</section>
+
+<section id="basics" data-nav="এন্ট্রি দেওয়ার নিয়ম" data-group="প্রতিদিনের ব্যবহার" data-color="#15803D">
+  <div class="ch-head" style="--c:#15803D"><div class="ico">⌨️</div><span class="ch-num">অধ্যায় ৫</span><h2>এন্ট্রি দেওয়ার সাধারণ নিয়ম</h2>
+    <p>সব কাজের পর্দা একই নিয়মে চলে। একবার শিখলে সব জায়গায় কাজে লাগবে।</p></div>
+
+  <h3>কাজের মেনু</h3>
+  <p>বাঁয়ের মেনুতে কোনো কাজের নামে চাপলে সেই কাজের <b>মেনু</b> খোলে — বড় সাদা টাইলে সব ভেতরের কাজ। উপরে সেই কাজের হিসাবগুলোর ব্যালান্স লেখা থাকে। কাজ শেষে মেনু আবার ফিরে আসে; বন্ধ করতে ✕ বা <kbd>Esc</kbd>।</p>
+  <figure class="shot"><a href="img/hub-mfs.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/hub-mfs-sm.webp" srcset="img/hub-mfs-sm.webp 760w, img/hub-mfs.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="মোবাইল ব্যাংকিং মেনু — উপরে সব ওয়ালেটের ব্যালান্স, নিচে টাইল"></a><figcaption>মোবাইল ব্যাংকিং মেনু — উপরে সব ওয়ালেটের ব্যালান্স, নিচে টাইল</figcaption></figure>
+
+  <h3>এন্ট্রির পর্দা</h3>
+  <div class="shots2">
+    <figure class="shot"><a href="img/mfs-cashin.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/mfs-cashin-sm.webp" srcset="img/mfs-cashin-sm.webp 760w, img/mfs-cashin.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="693" loading="lazy" decoding="async" alt="এন্ট্রির পর্দা — বাঁয়ে ঘরের নাম, রঙিন বাছাই বোতাম, নিচে মুছে নতুন / বন্ধ / সংরক্ষণ"></a><figcaption>এন্ট্রির পর্দা — বাঁয়ে ঘরের নাম, রঙিন বাছাই বোতাম, নিচে মুছে নতুন / বন্ধ / সংরক্ষণ</figcaption></figure>
+    <figure class="shot"><a href="img/mfs-saved.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/mfs-saved-sm.webp" srcset="img/mfs-saved-sm.webp 760w, img/mfs-saved.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="693" loading="lazy" decoding="async" alt="সংরক্ষণের পর নিচে সবুজ বার্তা: &quot;সংরক্ষণ হয়েছে — লাভ ৳২ …&quot;"></a><figcaption>সংরক্ষণের পর নিচে সবুজ বার্তা: "সংরক্ষণ হয়েছে — লাভ ৳২ …"</figcaption></figure>
+  </div>
+  <ul class="tick">
+    <li>বড় রঙিন বোতামে চাপলেই বাছাই হয় (যেমন ক্যাশ ইন / ক্যাশ আউট)। বাছাই করা বোতাম রঙিন ও টিক চিহ্নসহ।</li>
+    <li>ওয়ালেট বা অপারেটর বাছাই করলে পর্দার রঙও বদলায় — বিকাশে গোলাপি, নগদে কমলা …</li>
+    <li><b>*</b> চিহ্নের ঘর পূরণ করা বাধ্যতামূলক। ধূসর ঘর (যেমন কমিশন, মোট) প্রোগ্রাম নিজে হিসাব করে।</li>
+    <li>সেভ হলে নিচে <span class="in">সবুজ বার্তা</span> আসে ও ঘর খালি হয়ে পরের এন্ট্রির জন্য তৈরি থাকে। ভুল থাকলে <span class="out">লাল বার্তায়</span> কী ঠিক করতে হবে লেখা থাকে; কিছুই সেভ হয় না।</li>
+    <li>টাকা বাংলা বা ইংরেজি সংখ্যায় লেখা যায়। তারিখ দিন-মাস-বছর (যেমন ২৫-১২-২০২৬)।</li>
+    <li><b>মুছে নতুন</b> সব ঘর খালি করে; <b>বন্ধ</b> পর্দা বন্ধ করে।</li>
+  </ul>
+
+  <h3 id="keys">কিবোর্ড শর্টকাট</h3>
+  <div class="tbl"><table>
+    <tr><th>চাবি</th><th>কাজ</th></tr>
+    <tr><td><kbd>Enter</kbd></td><td>পরের ঘরে যায়। শেষ ঘরে Enter = সংরক্ষণ।</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>সংরক্ষণ</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>পর্দা বন্ধ</td></tr>
+    <tr><td><kbd>?</kbd></td><td>এই পর্দার সাহায্য</td></tr>
+  </table></div>
+
+  <h3 id="find">এন্ট্রি খুঁজুন</h3>
+  <p>হোমের উপরে <b>খুঁজুন…</b> ঘরে চাপলে <b>এন্ট্রি খুঁজুন</b> পর্দা খোলে। নাম, মোবাইল নম্বর, টাকা বা আইডি লিখলে সব কাজের এন্ট্রি এক জায়গায় পাওয়া যায়। শুরুতে শেষ ৫০টি এন্ট্রি দেখায়। এন্ট্রি বাছাই করে <b>খুলুন</b> (বা ডাবল ক্লিক)।</p>
+  <figure class="shot"><a href="img/find.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/find-sm.webp" srcset="img/find-sm.webp 760w, img/find.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="693" loading="lazy" decoding="async" alt="এন্ট্রি খুঁজুন — সময়, কাজ, বিবরণ, টাকা ও আইডি"></a><figcaption>এন্ট্রি খুঁজুন — সময়, কাজ, বিবরণ, টাকা ও আইডি</figcaption></figure>
+
+  <h3 id="cancel">ভুল এন্ট্রি বাতিল</h3>
+  <p>TeleX Pro-তে কোনো এন্ট্রি মুছে ফেলা হয় না — <b>বাতিল</b> করা হয়, যাতে হিসাবের ইতিহাস ঠিক থাকে।</p>
+  <ol class="steps">
+    <li>হোমের <b>সাম্প্রতিক এন্ট্রি</b>, <b>এন্ট্রি খুঁজুন</b> বা যেকোনো খাতা থেকে এন্ট্রিতে চাপুন।</li>
+    <li>এন্ট্রির পর্দায় সব তথ্য দেখাবে; সেখান থেকে <b>প্রিন্ট</b>, <b>WhatsApp</b> বা <b>বাতিল করুন</b>।</li>
+    <li><b>বাতিল করুন</b> চাপুন, কারণ লিখুন।</li>
+  </ol>
+  <figure class="shot"><a href="img/record-view.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/record-view-sm.webp" srcset="img/record-view-sm.webp 760w, img/record-view.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="একটি এন্ট্রি খোলা — প্রিন্ট, WhatsApp ও বাতিলের বোতাম"></a><figcaption>একটি এন্ট্রি খোলা — প্রিন্ট, WhatsApp ও বাতিলের বোতাম</figcaption></figure>
+  <div class="result"><b>ফলাফল:</b> এন্ট্রিতে "বাতিল করা হয়েছে" চিহ্ন পড়ে। তার সব টাকা, বাকি ও স্টক নিজে থেকে আগের অবস্থায় ফিরে যায়।</div>
+  <div class="note warn"><span class="i">⚠️</span><div><p>কর্মচারী বাতিল করতে পারবেন শুধু মালিক অনুমতি দিলে, নয়তো সেখানেই মালিকের পিন লাগবে। বন্ধ (লক) করা দিনের এন্ট্রি বাতিল করা যায় না — আগে <a href="#closing-unlock">বন্ধ দিন খুলতে</a> হবে।</p></div></div>
+
+  <h3>বার্তা ও নিশ্চিতকরণ</h3>
+  <p>গুরুত্বপূর্ণ কাজের আগে প্রোগ্রাম <b>নিশ্চিত করুন</b> বার্তা দেখায় (হ্যাঁ / না)। বড় টাকার এন্ট্রিতেও জিজ্ঞেস করে "এটি কি ঠিক?" — যাতে ভুলে একটা শূন্য বেশি না পড়ে।</p>
+</section>
+
+<section id="mfs" data-nav="মোবাইল ব্যাংকিং" data-group="কাজ ও বিক্রি" data-color="#E2136E">
+  <div class="ch-head" style="--c:#C2185B"><div class="ico">💸</div><span class="ch-num">অধ্যায় ৬</span><h2>মোবাইল ব্যাংকিং (বিকাশ, নগদ, রকেট, উপায়)</h2>
+    <p>ক্যাশ ইন, ক্যাশ আউট, সেন্ড মানি — কমিশন, ক্যাশ আর ওয়ালেটের ব্যালান্স প্রোগ্রাম নিজে হিসাব করে।</p>
+    <span class="path">মেনু → মোবাইল ব্যাংকিং</span></div>
+  <p>মেনুতে ৯টি টাইল: <b>ক্যাশ ইন</b>, <b>ক্যাশ আউট</b>, <b>সেন্ড মানি</b>, <b>টাকা স্থানান্তর / ব্যালান্স কেনা</b>, <b>চার্জ হিসাব</b>, <b>লেনদেনের খাতা</b>, <b>দিনের হিসাব</b>, <b>ওয়ালেট ব্যালান্স মেলানো</b> ও <b>কমিশন রেট</b>। উপরে সব ওয়ালেট ও ক্যাশের ব্যালান্স।</p>
+
+  <h3 style="--c:#15803D">ক্যাশ ইন <small style="font-weight:400;color:var(--muted);font-size:16px">— গ্রাহক নগদ দিলেন, আপনি তার মোবাইলে পাঠালেন</small></h3>
+  <ol class="steps" style="--c:#E2136E">
+    <li><b>ক্যাশ ইন</b> টাইলে চাপুন (বা হোমের দ্রুত কাজ থেকে)।</li>
+    <li><b>ওয়ালেট</b>: বিকাশ / নগদ / রকেট / উপায় — লোগোর বোতামে চাপুন। পর্দা সেই রঙ নেবে।</li>
+    <li><b>গ্রাহকের মোবাইল</b>: ১১ অঙ্ক (০১XXXXXXXXX)।</li>
+    <li><b>গ্রাহক কত টাকা দিলেন</b> — টাকার পরিমাণ লিখুন। নিচে <b>কমিশন</b> নিজে দেখাবে (যেমন "প্রতি হাজারে ৪")।</li>
+    <li><b>গ্রাহকের নাম</b> ও <b>ট্রানজেকশন আইডি (TrxID)</b> ইচ্ছা হলে দিন। একই TrxID দুবার দিলে প্রোগ্রাম আটকাবে।</li>
+    <li><b>সংরক্ষণ করুন</b> (বা <kbd>Ctrl</kbd>+<kbd>S</kbd>)।</li>
+  </ol>
+  <figure class="shot"><a href="img/mfs-cashin.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/mfs-cashin-sm.webp" srcset="img/mfs-cashin-sm.webp 760w, img/mfs-cashin.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="693" loading="lazy" decoding="async" alt="ক্যাশ ইন — বিকাশ বাছাই করা, গোলাপি পর্দা; নিচে বিকাশ ও ক্যাশের এখনকার ব্যালান্স"></a><figcaption>ক্যাশ ইন — বিকাশ বাছাই করা, গোলাপি পর্দা; নিচে বিকাশ ও ক্যাশের এখনকার ব্যালান্স</figcaption></figure>
+  <div class="result"><b>ফলাফল:</b> ক্যাশ <span class="in">বাড়ে</span>, ওয়ালেটের ব্যালান্স <span class="out">কমে</span>, কমিশন ওয়ালেটে যোগ হয়। ওয়ালেটে যথেষ্ট ব্যালান্স না থাকলে সেভ হবে না।</div>
+
+  <h3 style="--c:#B91C1C">ক্যাশ আউট <small style="font-weight:400;color:var(--muted);font-size:16px">— গ্রাহক মোবাইল থেকে পাঠালেন, আপনি নগদ দিলেন</small></h3>
+  <p>ক্যাশ ইনের মতোই, শুধু <b>ক্যাশ আউট</b> বাছুন।</p>
+  <ul class="tick">
+    <li><b>৫,০০০ টাকা বা বেশি</b> হলে গ্রাহকের <b>এনআইডি নম্বর</b> (১০, ১৩ বা ১৭ অঙ্ক) লাগবে। সীমা সেটিংসে বদলানো যায়।</li>
+    <li>হিসাবে ড্রয়ারে যথেষ্ট ক্যাশ না থাকলে সেভ হবে না।</li>
+  </ul>
+  <figure class="shot"><a href="img/mfs-cashout.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/mfs-cashout-sm.webp" srcset="img/mfs-cashout-sm.webp 760w, img/mfs-cashout.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="ক্যাশ আউট — নগদ বাছাই, বড় টাকায় এনআইডির ঘর"></a><figcaption>ক্যাশ আউট — নগদ বাছাই, বড় টাকায় এনআইডির ঘর</figcaption></figure>
+  <div class="result"><b>ফলাফল:</b> ক্যাশ <span class="out">কমে</span>, ওয়ালেটে টাকা ও কমিশন <span class="in">বাড়ে</span>।</div>
+
+  <h3 style="--c:#B45309">সেন্ড মানি</h3>
+  <p>গ্রাহকের হয়ে আপনার ওয়ালেট থেকে টাকা পাঠালেন। <b>সেন্ড মানি</b> বাছুন, প্রাপকের নম্বর ও টাকা দিন। গ্রাহক নগদে টাকা ও চার্জ দেন; চার্জ নিজে থেকে হিসাব হয় এবং কমিশন (লাভ) হিসেবে ধরা হয়।</p>
+  <figure class="shot"><a href="img/mfs-send.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/mfs-send-sm.webp" srcset="img/mfs-send-sm.webp 760w, img/mfs-send.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="সেন্ড মানি"></a><figcaption>সেন্ড মানি</figcaption></figure>
+
+  <h3 style="--c:#002758">চার্জ হিসাব</h3>
+  <p>গ্রাহক জিজ্ঞেস করলেন "১০ হাজার তুললে খরচ কত?" — <b>চার্জ হিসাব</b> চাপুন, টাকা লিখুন। প্রতিটি ওয়ালেটের গ্রাহকের চার্জ ও আপনার কমিশন একসাথে দেখাবে। কিছু সেভ হয় না।</p>
+  <figure class="shot"><a href="img/chargecalc.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/chargecalc-sm.webp" srcset="img/chargecalc-sm.webp 760w, img/chargecalc.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="চার্জ হিসাব — সব ওয়ালেটের চার্জ ও কমিশন পাশাপাশি"></a><figcaption>চার্জ হিসাব — সব ওয়ালেটের চার্জ ও কমিশন পাশাপাশি</figcaption></figure>
+
+  <h3 style="--c:#E2136E">লেনদেনের খাতা</h3>
+  <p>সব মোবাইল ব্যাংকিং এন্ট্রি এক তালিকায়: তারিখ, ওয়ালেট, ধরন, গ্রাহকের মোবাইল, টাকা, কমিশন, TrxID ও কে দিয়েছেন। উপরে খোঁজার ঘর ও রঙিন ফিল্টার (সব, আজ, বিকাশ, নগদ, রকেট, উপায়)। নিচে মোট এন্ট্রি, মোট টাকা ও কমিশন।</p>
+  <ul class="tick">
+    <li><b>খুলুন</b> বা ডাবল ক্লিক — এন্ট্রি দেখা, প্রিন্ট, WhatsApp, বাতিল।</li>
+    <li><b>WhatsApp</b> — গ্রাহককে লেনদেনের বার্তা।</li>
+    <li><b>রেজিস্টার প্রিন্ট</b> — দিনের খাতা কাগজে বা PDF-এ।</li>
+    <li><b>+ নতুন</b> — নতুন এন্ট্রি।</li>
+  </ul>
+  <figure class="shot"><a href="img/mfs-register.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/mfs-register-sm.webp" srcset="img/mfs-register-sm.webp 760w, img/mfs-register.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="লেনদেনের খাতা — ফিল্টার, খোঁজা, নিচে মোট ও বোতাম"></a><figcaption>লেনদেনের খাতা — ফিল্টার, খোঁজা, নিচে মোট ও বোতাম</figcaption></figure>
+
+  <h3 id="mfs-day" style="--c:#02782D">দিনের হিসাব</h3>
+  <p>তারিখ দিয়ে <b>দেখান</b> চাপুন: প্রতিটি ওয়ালেটের ক্যাশ ইন, ক্যাশ আউট, সেন্ড মানি, কমিশন, শুরুর ও শেষ ব্যালান্স।</p>
+  <figure class="shot"><a href="img/mfsday.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/mfsday-sm.webp" srcset="img/mfsday-sm.webp 760w, img/mfsday.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="দিনের হিসাব — ওয়ালেটভিত্তিক টেবিল"></a><figcaption>দিনের হিসাব — ওয়ালেটভিত্তিক টেবিল</figcaption></figure>
+
+  <h3 id="mfs-recon" style="--c:#B45309">ওয়ালেট ব্যালান্স মেলানো</h3>
+  <p>মোবাইলে আসল ব্যালান্স দেখে লিখুন। প্রোগ্রামের হিসাবের সাথে পার্থক্য থাকলে কারণ লিখে সেভ করুন; পার্থক্যটি "সমন্বয়" হিসেবে ওঠে, যাতে হিসাব আর মোবাইল সমান হয়।</p>
+  <figure class="shot"><a href="img/recon.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/recon-sm.webp" srcset="img/recon-sm.webp 760w, img/recon.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="ওয়ালেট ব্যালান্স মেলানো — হিসাবে আছে বনাম আসল ব্যালান্স"></a><figcaption>ওয়ালেট ব্যালান্স মেলানো — হিসাবে আছে বনাম আসল ব্যালান্স</figcaption></figure>
+
+  <h3 style="--c:#475569">কমিশন রেট</h3>
+  <p>প্রতিটি ওয়ালেট ও ধরনের কমিশন (প্রতি হাজারে টাকা বা শতকরা) ও কবে থেকে চালু। রেট বদলালে নতুন রেট শুধু সেই তারিখ থেকে; পুরনো এন্ট্রির কমিশন বদলায় না। রেট বদলানো মালিকের কাজ।</p>
+  <figure class="shot"><a href="img/list-rates.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/list-rates-sm.webp" srcset="img/list-rates-sm.webp 760w, img/list-rates.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="কমিশন রেটের তালিকা — ওয়ালেট, ধরন, রেট ও কবে থেকে"></a><figcaption>কমিশন রেটের তালিকা — ওয়ালেট, ধরন, রেট ও কবে থেকে</figcaption></figure>
+
+  <div class="note tip"><span class="i">💡</span><div><p><b>বড় টাকা:</b> ২৫,০০০ টাকার বেশি হলে "টাকার পরিমাণ … এটি কি ঠিক?" জিজ্ঞেস করবে, যাতে একটা শূন্য বেশি না পড়ে। সীমা সেটিংসে বদলানো যায়।</p></div></div>
+</section>
+
+<section id="flexi" data-nav="ফ্লেক্সিলোড ও প্যাকেজ" data-group="কাজ ও বিক্রি" data-color="#0369A1">
+  <div class="ch-head" style="--c:#0369A1"><div class="ico">📶</div><span class="ch-num">অধ্যায় ৭</span><h2>ফ্লেক্সিলোড ও প্যাকেজ</h2>
+    <p>জিপি, রবি, বাংলালিংক, এয়ারটেল, টেলিটক ও স্কিটো — রিচার্জ, প্যাকেজ আর ডিস্ট্রিবিউটর থেকে ব্যালান্স কেনা।</p>
+    <span class="path">মেনু → ফ্লেক্সিলোড</span></div>
+  <figure class="shot"><a href="img/hub-flexi.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/hub-flexi-sm.webp" srcset="img/hub-flexi-sm.webp 760w, img/hub-flexi.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="ফ্লেক্সিলোড মেনু — ফ্লেক্সিলোড, প্যাকেজ, ব্যালান্স কেনা, খাতা, অফার / প্যাকেজ তালিকা, কমিশন রেট"></a><figcaption>ফ্লেক্সিলোড মেনু — ফ্লেক্সিলোড, প্যাকেজ, ব্যালান্স কেনা, খাতা, অফার / প্যাকেজ তালিকা, কমিশন রেট</figcaption></figure>
+
+  <h3>রিচার্জ (ফ্লেক্সিলোড)</h3>
+  <ol class="steps" style="--c:#0369A1">
+    <li><b>ফ্লেক্সিলোড</b> চাপুন। লেনদেনের ধরন "ফ্লেক্সিলোড" বাছাই থাকে।</li>
+    <li><b>গ্রাহকের মোবাইল</b> লিখুন। প্রথম ৩ অঙ্ক দেখে <b>অপারেটর নিজে বাছাই</b> হয়। নম্বর পোর্ট করা হলে অপারেটরের বোতামে চেপে বদলে দিন।</li>
+    <li><b>টাকার পরিমাণ</b> লিখুন। পাশে <b>লাভ</b> (টাকা × অপারেটরের কমিশন %) ও অপারেটরের ব্যালান্স দেখাবে।</li>
+    <li><b>টাকা কীভাবে</b>: নগদ, অথবা বাকি। বাকি হলে <b>গ্রাহক</b> বাছুন; টাকা তার বাকির খাতায় উঠবে।</li>
+    <li><b>সংরক্ষণ করুন</b>।</li>
+  </ol>
+  <figure class="shot"><a href="img/flexi.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/flexi-sm.webp" srcset="img/flexi-sm.webp 760w, img/flexi.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="693" loading="lazy" decoding="async" alt="ফ্লেক্সিলোড — অপারেটরের লোগো-বোতাম; বাছাই করা অপারেটরে টিক, পাশে লাভ ও ব্যালান্স"></a><figcaption>ফ্লেক্সিলোড — অপারেটরের লোগো-বোতাম; বাছাই করা অপারেটরে টিক, পাশে লাভ ও ব্যালান্স</figcaption></figure>
+  <div class="result"><b>ফলাফল:</b> অপারেটরের ব্যালান্স <span class="out">কমে</span>, ক্যাশ <span class="in">বাড়ে</span> (বা গ্রাহকের বাকি বাড়ে)। অপারেটরে যথেষ্ট ব্যালান্স না থাকলে সেভ হবে না।</div>
+
+  <h3>প্যাকেজ</h3>
+  <p><b>প্যাকেজ</b> চাপুন, নম্বর দিন, তালিকা থেকে প্যাকেজ বাছুন — দাম নিজে বসে যায়। বাকি নিয়ম রিচার্জের মতো। নতুন প্যাকেজ যোগ বা দাম বদল: <b>অফার / প্যাকেজ তালিকা</b> → অপারেটর, প্যাকেজের নাম (যেমন "৩০ জিবি ৩০ দিন"), দাম।</p>
+  <div class="shots2">
+    <figure class="shot"><a href="img/flexi-pack.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/flexi-pack-sm.webp" srcset="img/flexi-pack-sm.webp 760w, img/flexi-pack.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="প্যাকেজ বিক্রি"></a><figcaption>প্যাকেজ বিক্রি</figcaption></figure>
+    <figure class="shot"><a href="img/list-packages.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/list-packages-sm.webp" srcset="img/list-packages-sm.webp 760w, img/list-packages.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="অফার / প্যাকেজ তালিকা"></a><figcaption>অফার / প্যাকেজ তালিকা</figcaption></figure>
+  </div>
+
+  <h3>ব্যালান্স কেনা (ডিএসআর / ডিস্ট্রিবিউটর থেকে)</h3>
+  <ol class="steps" style="--c:#0369A1">
+    <li><b>ব্যালান্স কেনা</b> চাপুন, অপারেটর বাছুন।</li>
+    <li><b>টাকার পরিমাণ</b>: কত টাকার ব্যালান্স পেলেন (যেমন ১০০০)।</li>
+    <li><b>কেনা দাম</b>: আপনি কত দিলেন (যেমন ৯৭২.৫০)।</li>
+    <li><b>টাকা কীভাবে</b>: নগদ, অথবা <b>বাকিতে (সাপ্লায়ার)</b> — তখন সাপ্লায়ার বাছুন, তার খাতায় দেনা উঠবে।</li>
+  </ol>
+  <figure class="shot"><a href="img/flexi-buy.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/flexi-buy-sm.webp" srcset="img/flexi-buy-sm.webp 760w, img/flexi-buy.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="ব্যালান্স কেনা — ১০০০ টাকার ব্যালান্স ৯৭২.৫০ টাকায়"></a><figcaption>ব্যালান্স কেনা — ১০০০ টাকার ব্যালান্স ৯৭২.৫০ টাকায়</figcaption></figure>
+  <div class="note info"><span class="i">🧮</span><div><p>প্রোগ্রাম কেনা দাম থেকে কমিশন % বের করে (এখানে ২.৭৫%) এবং সেই তারিখ থেকে নতুন রেট হিসেবে রাখে। পুরনো এন্ট্রির লাভ বদলায় না।</p></div></div>
+
+  <h3>ফ্লেক্সিলোডের খাতা</h3>
+  <p>সব রিচার্জ, প্যাকেজ ও ব্যালান্স কেনা; অপারেটর ও ধরন দিয়ে ফিল্টার। ডাবল ক্লিকে এন্ট্রি খোলে।</p>
+  <figure class="shot"><a href="img/list-flexi.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/list-flexi-sm.webp" srcset="img/list-flexi-sm.webp 760w, img/list-flexi.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="ফ্লেক্সিলোডের খাতা"></a><figcaption>ফ্লেক্সিলোডের খাতা</figcaption></figure>
+</section>
+
+<section id="items" data-nav="কার্ড, এক্সেসরিজ, ইলেকট্রনিক্স, সিম" data-group="কাজ ও বিক্রি" data-color="#0F766E">
+  <div class="ch-head" style="--c:#0F766E"><div class="ico">🛒</div><span class="ch-num">অধ্যায় ৮</span><h2>কার্ড, এক্সেসরিজ, ইলেকট্রনিক্স ও সিম বিক্রি</h2>
+    <p>চারটি কাজের নিয়ম একই: পণ্য যোগ → মাল কেনা → বিক্রি। ইলেকট্রনিক্সে বাড়তি IMEI, ওয়ারেন্টি, কিস্তি ও পুরনো ফোন কেনা।</p>
+    <span class="path">মেনু → কার্ড বিক্রি / এক্সেসরিজ / ইলেকট্রনিক্স / সিম বিক্রি</span></div>
+  <div class="cards">
+    <div class="card" style="--c:#7C3AED"><span class="e">🎫</span><b>কার্ড বিক্রি</b><small>রিচার্জ কার্ড, স্ক্র্যাচ কার্ড</small></div>
+    <div class="card" style="--c:#0F766E"><span class="e">🎧</span><b>এক্সেসরিজ</b><small>চার্জার, কেবল, হেডফোন, কভার</small></div>
+    <div class="card" style="--c:#0E7490"><span class="e">📱</span><b>ইলেকট্রনিক্স</b><small>মোবাইল ফোন, IMEI, ওয়ারেন্টি, কিস্তি</small></div>
+    <div class="card" style="--c:#A21CAF"><span class="e">📇</span><b>সিম বিক্রি</b><small>নতুন সিম, সিম রিপ্লেস, এনআইডি</small></div>
+  </div>
+  <div class="shots2">
+  <figure class="shot"><a href="img/hub-acc.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/hub-acc-sm.webp" srcset="img/hub-acc-sm.webp 760w, img/hub-acc.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="এক্সেসরিজ মেনু — বিক্রি, মাল কেনা, পণ্যের তালিকা, নতুন পণ্য, বিক্রির খাতা, ওয়ারেন্টি দেখুন"></a><figcaption>এক্সেসরিজ মেনু — বিক্রি, মাল কেনা, পণ্যের তালিকা, নতুন পণ্য, বিক্রির খাতা, ওয়ারেন্টি দেখুন</figcaption></figure>
+    <figure class="shot"><a href="img/hub-card.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/hub-card-sm.webp" srcset="img/hub-card-sm.webp 760w, img/hub-card.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="কার্ড বিক্রির মেনু — একই নিয়মের টাইল"></a><figcaption>কার্ড বিক্রির মেনু — একই নিয়মের টাইল</figcaption></figure>
+  </div>
+
+  <h3>ধাপ ১ — নতুন পণ্য</h3>
+  <p><b>নতুন পণ্য</b> → পণ্যের নাম, ধরন/ক্যাটাগরি (চার্জার, কেবল, হেডফোন …), ব্র্যান্ড, মডেল, কেনা দাম, বিক্রয় মূল্য, <b>কম স্টক সীমা</b> (এর কম হলে হোমে সতর্কতা)। ইলেকট্রনিক্সে ওয়ারেন্টি (মাস) ও IMEI/সিরিয়াল রাখা হবে কিনা।</p>
+  <figure class="shot"><a href="img/item-new.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/item-new-sm.webp" srcset="img/item-new-sm.webp 760w, img/item-new.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="নতুন পণ্য যোগ"></a><figcaption>নতুন পণ্য যোগ</figcaption></figure>
+
+  <h3>ধাপ ২ — মাল কেনা (স্টক তোলা)</h3>
+  <ol class="steps" style="--c:#0F766E">
+    <li><b>মাল কেনা</b> → <b>পণ্য</b> বাছুন → <b>পরিমাণ</b> → <b>কেনা দাম</b> (প্রতিটি)।</li>
+    <li>ইলেকট্রনিক্সে <b>IMEI / সিরিয়াল</b>: প্রতি লাইনে একটি; যতগুলো ফোন, ততগুলো নম্বর।</li>
+    <li><b>তালিকায় যোগ</b> চাপুন। আরও পণ্য থাকলে আবার বাছুন ও যোগ করুন। ভুল হলে লাইন বাছাই করে <b>তালিকা থেকে বাদ</b>।</li>
+    <li><b>টাকা কীভাবে</b>: পুরো টাকা দিয়েছি / বাকিতে (সাপ্লায়ার বাছুন, এখন যা দিলেন লিখুন; বাকিটা তার খাতায়) / আগের স্টক (শুরুর) — যে মাল আগে থেকেই দোকানে ছিল।</li>
+    <li><b>সংরক্ষণ করুন</b>।</li>
+  </ol>
+  <figure class="shot"><a href="img/purchase.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/purchase-sm.webp" srcset="img/purchase-sm.webp 760w, img/purchase.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="মাল কেনা — তালিকায় দুটি পণ্য, নিচে মোট"></a><figcaption>মাল কেনা — তালিকায় দুটি পণ্য, নিচে মোট</figcaption></figure>
+  <div class="note info"><span class="i">🧮</span><div><p><b>গড় কেনা দাম:</b> একই পণ্য ভিন্ন দামে কিনলে প্রোগ্রাম গড় রাখে (১০টি ১৫০-তে + ১০টি ১৭০-তে = গড় ১৬০)। লাভ এই গড় দাম দিয়ে হিসাব হয়।</p></div></div>
+
+  <h3>ধাপ ৩ — বিক্রি</h3>
+  <ol class="steps" style="--c:#0F766E">
+    <li><b>বিক্রি</b> → <b>পণ্য</b> বাছুন (স্টকে যা আছে শুধু সেগুলো) → <b>পরিমাণ</b> → <b>দাম</b> (বিক্রয় মূল্য নিজে বসে, বদলানো যায়)।</li>
+    <li>ইলেকট্রনিক্সে <b>IMEI নম্বর</b> তালিকা থেকে বাছুন — স্টকে থাকা নম্বরগুলোই দেখায়।</li>
+    <li><b>তালিকায় যোগ</b>। কয়েকটি পণ্য একসাথে বিক্রি করা যায়।</li>
+    <li><b>ছাড়</b> থাকলে লিখুন (পুরো বিলে)।</li>
+    <li><b>এখন পরিশোধ</b>: গ্রাহক যত দিলেন। পুরো টাকা না পেলে <b>গ্রাহক</b> বাছুন; বাকিটা তার খাতায় উঠবে।</li>
+    <li>ইলেকট্রনিক্সে <b>কিস্তির সংখ্যা</b> (কিস্তি না হলে ০): বাকি টাকা সমান ভাগে প্রতি মাসে একটি কিস্তিতে ভাগ হয়।</li>
+    <li>সিমে <b>সিমের ধরন</b> (নতুন সিম / সিম রিপ্লেস) ও গ্রাহকের <b>এনআইডি</b>।</li>
+    <li><b>কোন হিসাবে এল</b>: ক্যাশ বা কোনো ওয়ালেট → <b>সংরক্ষণ করুন</b> → রসিদ প্রিন্ট করবেন কিনা জিজ্ঞেস করবে।</li>
+  </ol>
+  <figure class="shot"><a href="img/sale-acc.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/sale-acc-sm.webp" srcset="img/sale-acc-sm.webp 760w, img/sale-acc.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="এক্সেসরিজ বিক্রি — দুটি পণ্য তালিকায়, ছাড়, এখন পরিশোধ ও মোট"></a><figcaption>এক্সেসরিজ বিক্রি — দুটি পণ্য তালিকায়, ছাড়, এখন পরিশোধ ও মোট</figcaption></figure>
+  <div class="shots2">
+    <figure class="shot"><a href="img/sale-elec.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/sale-elec-sm.webp" srcset="img/sale-elec-sm.webp 760w, img/sale-elec.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="ইলেকট্রনিক্স বিক্রি — IMEI বাছাই ও কিস্তি"></a><figcaption>ইলেকট্রনিক্স বিক্রি — IMEI বাছাই ও কিস্তি</figcaption></figure>
+    <figure class="shot"><a href="img/sale-sim.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/sale-sim-sm.webp" srcset="img/sale-sim-sm.webp 760w, img/sale-sim.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="সিম বিক্রি — সিমের ধরন ও এনআইডি"></a><figcaption>সিম বিক্রি — সিমের ধরন ও এনআইডি</figcaption></figure>
+  </div>
+  <figure class="shot"><a href="img/sale-card.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/sale-card-sm.webp" srcset="img/sale-card-sm.webp 760w, img/sale-card.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="কার্ড বিক্রি — কয়েকটি কার্ড একসাথে"></a><figcaption>কার্ড বিক্রি — কয়েকটি কার্ড একসাথে</figcaption></figure>
+  <div class="shots2">
+    <figure class="shot"><a href="img/hub-elec.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/hub-elec-sm.webp" srcset="img/hub-elec-sm.webp 760w, img/hub-elec.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="ইলেকট্রনিক্স মেনু — বাড়তি পুরনো ফোন কেনা, ওয়ারেন্টি ও কিস্তি"></a><figcaption>ইলেকট্রনিক্স মেনু — বাড়তি পুরনো ফোন কেনা, ওয়ারেন্টি ও কিস্তি</figcaption></figure>
+    <figure class="shot"><a href="img/hub-sim.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/hub-sim-sm.webp" srcset="img/hub-sim-sm.webp 760w, img/hub-sim.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="সিম বিক্রি মেনু"></a><figcaption>সিম বিক্রি মেনু</figcaption></figure>
+  </div>
+  <div class="note warn"><span class="i">⚠️</span><div><p>স্টকের চেয়ে বেশি বিক্রি করা যায় না। রসিদে টাকা কথায়, IMEI, ওয়ারেন্টির তারিখ ও কিস্তির তালিকা থাকে।</p></div></div>
+
+  <h3 style="--c:#0E7490">পুরনো ফোন কেনা (ইলেকট্রনিক্স)</h3>
+  <p>বিক্রেতার নাম, মোবাইল, <b>এনআইডি</b>, <b>IMEI</b> (ফোনে <code>*#06#</code> চাপলে পাবেন), মডেল, কেনা দাম, চাইলে বিক্রয় মূল্য, কোন হিসাব থেকে দিলেন। ফোনটি স্টকে ওঠে, পরে সাধারণ বিক্রির মতো বিক্রি করা যায়।</p>
+  <figure class="shot"><a href="img/used-phone.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/used-phone-sm.webp" srcset="img/used-phone-sm.webp 760w, img/used-phone.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="পুরনো ফোন কেনা"></a><figcaption>পুরনো ফোন কেনা</figcaption></figure>
+
+  <h3 style="--c:#0E7490">ওয়ারেন্টি দেখুন ও কিস্তির তালিকা</h3>
+  <p><b>ওয়ারেন্টি দেখুন:</b> IMEI বা সিরিয়াল লিখুন — কবে, কার কাছে বিক্রি হয়েছিল, ওয়ারেন্টি কবে পর্যন্ত, সব দেখাবে।</p>
+  <p><b>কিস্তির তালিকা:</b> সব কিস্তি তারিখ, টাকা ও কত শোধ হয়েছে সহ; অবস্থা: বাকি, পরিশোধ, তারিখ পেরিয়েছে। কিস্তির টাকা নেওয়া হয় <a href="#ledger">গ্রাহক বাকি → বাকি আদায়</a> থেকে; সবচেয়ে পুরনো কিস্তি আগে শোধ হয়।</p>
+  <div class="shots2">
+    <figure class="shot"><a href="img/warranty.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/warranty-sm.webp" srcset="img/warranty-sm.webp 760w, img/warranty.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="ওয়ারেন্টি দেখুন"></a><figcaption>ওয়ারেন্টি দেখুন</figcaption></figure>
+    <figure class="shot"><a href="img/list-installments.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/list-installments-sm.webp" srcset="img/list-installments-sm.webp 760w, img/list-installments.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="কিস্তির তালিকা"></a><figcaption>কিস্তির তালিকা</figcaption></figure>
+  </div>
+
+  <h3>বিক্রির খাতা ও পণ্যের তালিকা</h3>
+  <p>বিক্রির খাতায় সব বিক্রি; পণ্যের তালিকায় প্রতিটি পণ্যের স্টক, গড় কেনা দাম ও বিক্রয় মূল্য। কম স্টকের পণ্যের সংখ্যা মেনুর উপরে ও হোমের সতর্কবার্তায় দেখায়।</p>
+  <div class="shots2">
+    <figure class="shot"><a href="img/list-items.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/list-items-sm.webp" srcset="img/list-items-sm.webp 760w, img/list-items.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="পণ্যের তালিকা — স্টক, গড় কেনা দাম, বিক্রয় মূল্য"></a><figcaption>পণ্যের তালিকা — স্টক, গড় কেনা দাম, বিক্রয় মূল্য</figcaption></figure>
+    <figure class="shot"><a href="img/list-sales.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/list-sales-sm.webp" srcset="img/list-sales-sm.webp 760w, img/list-sales.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="বিক্রির খাতা"></a><figcaption>বিক্রির খাতা</figcaption></figure>
+  </div>
+</section>
+
+<section id="service" data-nav="মোবাইল সার্ভিসিং" data-group="কাজ ও বিক্রি" data-color="#B45309">
+  <div class="ch-head" style="--c:#B45309"><div class="ico">🔧</div><span class="ch-num">অধ্যায় ৯</span><h2>মোবাইল সার্ভিসিং</h2>
+    <p>ফোন জমা নেওয়া থেকে ডেলিভারি পর্যন্ত জব কার্ড, অগ্রিম, পার্টসের খরচ ও ওয়ারেন্টি।</p>
+    <span class="path">মেনু → মোবাইল সার্ভিসিং</span></div>
+  <div class="flow"><span style="--c:#475569">জমা নেওয়া</span><i>→</i><span style="--c:#B45309">কাজ চলছে</span><i>→</i><span style="--c:#15803D">তৈরি</span><i>→</i><span style="--c:#002758">ডেলিভারি</span><i>অথবা</i><span style="--c:#B91C1C">মেরামত না করে ফেরত</span></div>
+  <figure class="shot"><a href="img/hub-service.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/hub-service-sm.webp" srcset="img/hub-service-sm.webp 760w, img/hub-service.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="সার্ভিসিং মেনু — নতুন সার্ভিস জমা, চলমান কাজ, তৈরি, দেরি হচ্ছে, সব সার্ভিস, ওয়ারেন্টি দেখুন"></a><figcaption>সার্ভিসিং মেনু — নতুন সার্ভিস জমা, চলমান কাজ, তৈরি, দেরি হচ্ছে, সব সার্ভিস, ওয়ারেন্টি দেখুন</figcaption></figure>
+
+  <h3>১. ফোন জমা নেওয়া</h3>
+  <ol class="steps" style="--c:#B45309">
+    <li><b>নতুন সার্ভিস জমা</b>।</li>
+    <li>গ্রাহকের নাম ও মোবাইল, ব্র্যান্ড (যেমন Samsung), মডেল, IMEI (ইচ্ছা হলে)।</li>
+    <li><b>পাসওয়ার্ড/প্যাটার্ন</b> (ইচ্ছা হলে), <b>সমস্যা</b> (গ্রাহক যা বললেন), <b>সাথে যা জমা নিলেন</b> (সিম, মেমরি, কভার …)।</li>
+    <li><b>আনুমানিক খরচ</b>, <b>অগ্রিম</b> (যা এখন নিলেন), <b>ডেলিভারির তারিখ</b> (সেটিংসের দিন অনুযায়ী নিজে বসে)।</li>
+    <li><b>সংরক্ষণ করুন</b> → স্লিপ প্রিন্ট করবেন কিনা জিজ্ঞেস করবে; জব নম্বরসহ স্লিপ গ্রাহককে দিন।</li>
+  </ol>
+  <figure class="shot"><a href="img/job-new.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/job-new-sm.webp" srcset="img/job-new-sm.webp 760w, img/job-new.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="নতুন সার্ভিস জমা — গ্রাহক, ফোন, সমস্যা, অগ্রিম, ডেলিভারির তারিখ"></a><figcaption>নতুন সার্ভিস জমা — গ্রাহক, ফোন, সমস্যা, অগ্রিম, ডেলিভারির তারিখ</figcaption></figure>
+  <div class="note tip"><span class="i">💡</span><div><p>অগ্রিম সাথে সাথে ক্যাশে যোগ হয়। একই ফোন (IMEI) ওয়ারেন্টির মধ্যে আবার এলে প্রোগ্রাম জানিয়ে দেয়।</p></div></div>
+
+  <h3>২. অবস্থা বদল</h3>
+  <p><b>চলমান কাজ</b> থেকে জবে ডাবল ক্লিক → <b>কাজের অবস্থা</b>: কাজ চলছে / তৈরি। <b>তৈরি</b> করলে <b>WhatsApp</b> চেপে গ্রাহককে "আপনার ফোন তৈরি" বার্তা পাঠান।</p>
+  <figure class="shot"><a href="img/list-service.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/list-service-sm.webp" srcset="img/list-service-sm.webp 760w, img/list-service.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="চলমান কাজের তালিকা"></a><figcaption>চলমান কাজের তালিকা</figcaption></figure>
+
+  <h3>৩. ডেলিভারি</h3>
+  <ol class="steps" style="--c:#B45309">
+    <li>জব খুলুন → <b>সার্ভিস চার্জ (মোট)</b>, <b>পার্টসের খরচ</b>, <b>এখন পরিশোধ</b> (অগ্রিম বাদে এখন যা পেলেন), <b>ওয়ারেন্টি (দিন)</b>।</li>
+    <li><b>বাকি</b> নিজে দেখায়; বাকি থাকলে গ্রাহকের খাতায় ওঠে।</li>
+    <li><b>ডেলিভারি</b> চাপুন।</li>
+  </ol>
+  <figure class="shot"><a href="img/job-deliver.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/job-deliver-sm.webp" srcset="img/job-deliver-sm.webp 760w, img/job-deliver.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="ডেলিভারি — চার্জ ১৫০০, পার্টস ৬০০, অগ্রিম ২০০, এখন পরিশোধ ১০০০"></a><figcaption>ডেলিভারি — চার্জ ১৫০০, পার্টস ৬০০, অগ্রিম ২০০, এখন পরিশোধ ১০০০</figcaption></figure>
+  <div class="result"><b>ফলাফল:</b> আয় ও লাভ (চার্জ − পার্টস) ডেলিভারির দিনে হিসাব হয়। পার্টসের খরচ ক্যাশ থেকে যায় (সেটিংসে বদলানো যায়)।</div>
+
+  <h3>৪. মেরামত না করে ফেরত</h3>
+  <p>জব খুলে <b>মেরামত না করে ফেরত</b> → অগ্রিম কত ফেরত দিলেন ও কারণ লিখুন। যে অগ্রিম রেখে দিলেন সেটি (চেক-আপ চার্জ হিসেবে) আয়ে ধরা হয়।</p>
+  <h3>৫. তালিকা</h3>
+  <ul class="tick">
+    <li><b>চলমান কাজ</b> / <b>তৈরি</b> / <b>দেরি হচ্ছে</b> (ডেলিভারির তারিখ পেরিয়েছে) / <b>সব সার্ভিস</b>।</li>
+    <li><b>ওয়ারেন্টি দেখুন</b>: IMEI দিয়ে আগের মেরামত ও ওয়ারেন্টি।</li>
+  </ul>
+</section>
+
+<section id="comp" data-nav="কম্পিউটার কাজ" data-group="কাজ ও বিক্রি" data-color="#4338CA">
+  <div class="ch-head" style="--c:#4338CA"><div class="ico">💻</div><span class="ch-num">অধ্যায় ১০</span><h2>কম্পিউটার কাজ</h2>
+    <p>কম্পোজ, প্রিন্ট, স্ক্যান, লেমিনেশন, অনলাইন আবেদন, ছবি প্রিন্ট — রেট নিজে বসে।</p>
+    <span class="path">মেনু → কম্পিউটার কাজ</span></div>
+  <figure class="shot"><a href="img/hub-comp.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/hub-comp-sm.webp" srcset="img/hub-comp-sm.webp 760w, img/hub-comp.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="কম্পিউটার কাজের মেনু — প্রতিটি কাজের ধরন আলাদা টাইলে, অন্য কাজ, খাতা, কাজের ধরন ও রেট"></a><figcaption>কম্পিউটার কাজের মেনু — প্রতিটি কাজের ধরন আলাদা টাইলে, অন্য কাজ, খাতা, কাজের ধরন ও রেট</figcaption></figure>
+  <ol class="steps" style="--c:#4338CA">
+    <li>মেনু থেকে <b>কাজের ধরন</b> বাছুন: কম্পোজ, প্রিন্ট, স্ক্যান, লেমিনেশন, অনলাইন আবেদন, ছবি প্রিন্ট (রেট নিজে বসে)।</li>
+    <li><b>পরিমাণ</b> (পাতা বা সংখ্যা) ও <b>রেট</b>।</li>
+    <li>অনলাইন আবেদনে <b>সরকারি/অনলাইন ফি</b> — এটি গ্রাহকের টাকা, আপনার লাভ নয়; মোটে যোগ হয়, লাভে নয়।</li>
+    <li><b>এখন পরিশোধ</b>; পুরো টাকা না পেলে <b>গ্রাহক</b> বাছুন, বাকিটা খাতায় ওঠে।</li>
+    <li><b>কাজের অবস্থা</b>: শেষ / বাকি কাজ → <b>সংরক্ষণ করুন</b>।</li>
+  </ol>
+  <figure class="shot"><a href="img/comp.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/comp-sm.webp" srcset="img/comp-sm.webp 760w, img/comp.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="কম্পিউটার কাজ — অনলাইন আবেদন, সরকারি ফি ও মোট"></a><figcaption>কম্পিউটার কাজ — অনলাইন আবেদন, সরকারি ফি ও মোট</figcaption></figure>
+  <p>নতুন কাজের ধরন ও রেট: মেনুর <b>কাজের ধরন ও রেট</b>।</p>
+</section>
+
+<section id="photo" data-nav="ফটোকপি" data-group="কাজ ও বিক্রি" data-color="#475569">
+  <div class="ch-head" style="--c:#475569"><div class="ico">🖨️</div><span class="ch-num">অধ্যায় ১১</span><h2>ফটোকপি</h2>
+    <p>কাগজের মাপ, রঙ, এক পাশে না দুই পাশে — বাছাই করলেই রেট বসে যায়।</p>
+    <span class="path">মেনু → ফটোকপি → নতুন ফটোকপি</span></div>
+  <figure class="shot"><a href="img/hub-photo.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/hub-photo-sm.webp" srcset="img/hub-photo-sm.webp 760w, img/hub-photo.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="ফটোকপি মেনু — নতুন ফটোকপি, খাতা, ফটোকপির রেট"></a><figcaption>ফটোকপি মেনু — নতুন ফটোকপি, খাতা, ফটোকপির রেট</figcaption></figure>
+  <ol class="steps" style="--c:#475569">
+    <li><b>কাগজের মাপ</b> (A4, লিগ্যাল, A3), <b>রঙিন</b> (সাদা-কালো, রঙিন), <b>পাতা</b> (এক পাশে, দুই পাশে) — রেট নিজে বসে।</li>
+    <li><b>কত পাতা</b> লিখুন। <b>মোট</b> দেখায়।</li>
+    <li><b>টাকা কীভাবে</b>: নগদ বা বাকি (গ্রাহক বাছুন) → <b>সংরক্ষণ করুন</b>।</li>
+  </ol>
+  <figure class="shot"><a href="img/photocopy.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/photocopy-sm.webp" srcset="img/photocopy-sm.webp 760w, img/photocopy.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="ফটোকপি — A4, সাদা-কালো, এক পাশে, ৪০ পাতা; রেট ও মোট নিজে বসেছে"></a><figcaption>ফটোকপি — A4, সাদা-কালো, এক পাশে, ৪০ পাতা; রেট ও মোট নিজে বসেছে</figcaption></figure>
+  <p>রেট বদল: মেনুর <b>ফটোকপির রেট</b>।</p>
+</section>
+
+<section id="bill" data-nav="বিল পরিশোধ" data-group="কাজ ও বিক্রি" data-color="#A16207">
+  <div class="ch-head" style="--c:#A16207"><div class="ico">🧾</div><span class="ch-num">অধ্যায় ১২</span><h2>বিল পরিশোধ</h2>
+    <p>বিদ্যুৎ, গ্যাস, পানি, ইন্টারনেট ও অন্যান্য বিল — ওয়ালেট থেকে দিয়ে গ্রাহকের কাছ থেকে বিল + চার্জ নেওয়া।</p>
+    <span class="path">মেনু → বিল পরিশোধ</span></div>
+  <figure class="shot"><a href="img/hub-bill.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/hub-bill-sm.webp" srcset="img/hub-bill-sm.webp 760w, img/hub-bill.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="বিল পরিশোধ মেনু — বিদ্যুৎ, গ্যাস, পানি, ইন্টারনেট, অন্যান্য ও খাতা"></a><figcaption>বিল পরিশোধ মেনু — বিদ্যুৎ, গ্যাস, পানি, ইন্টারনেট, অন্যান্য ও খাতা</figcaption></figure>
+  <ol class="steps" style="--c:#A16207">
+    <li><b>বিলের ধরন</b>: বিদ্যুৎ / গ্যাস / পানি / ইন্টারনেট / অন্যান্য।</li>
+    <li><b>প্রতিষ্ঠান</b> (DESCO, DPDC, পল্লী বিদ্যুৎ, NESCO, তিতাস গ্যাস, ওয়াসা …)।</li>
+    <li><b>হিসাব/মিটার নম্বর</b> (বিলের কাগজে লেখা), গ্রাহকের মোবাইল (ইচ্ছা হলে)।</li>
+    <li><b>কোন ওয়ালেট থেকে দিলেন</b>, <b>বিলের টাকা</b>, <b>চার্জ</b> (সেটিংসের নিয়মে নিজে বসে)।</li>
+    <li><b>গ্রাহকের কাছ থেকে নেবেন</b> = বিল + চার্জ → <b>সংরক্ষণ করুন</b>।</li>
+  </ol>
+  <figure class="shot"><a href="img/bill-filled.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/bill-filled-sm.webp" srcset="img/bill-filled-sm.webp 760w, img/bill-filled.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="বিদ্যুৎ বিল — DESCO, বিকাশ থেকে ১২০০ + চার্জ; নিচে গ্রাহকের কাছ থেকে নেবেন"></a><figcaption>বিদ্যুৎ বিল — DESCO, বিকাশ থেকে ১২০০ + চার্জ; নিচে গ্রাহকের কাছ থেকে নেবেন</figcaption></figure>
+  <div class="result"><b>ফলাফল:</b> ওয়ালেট থেকে বিলের টাকা যায়, ক্যাশে বিল + চার্জ আসে, চার্জটি লাভ।</div>
+</section>
+
+<section id="remit" data-nav="রেমিট্যান্স" data-group="কাজ ও বিক্রি" data-color="#115E59">
+  <div class="ch-head" style="--c:#115E59"><div class="ico">🌍</div><span class="ch-num">অধ্যায় ১৩</span><h2>রেমিট্যান্স</h2>
+    <p>বিদেশ থেকে আসা ও বিদেশে পাঠানো টাকার হিসাব, মুদ্রার রেট ও লাভ।</p>
+    <span class="path">মেনু → রেমিট্যান্স</span></div>
+  <div class="note danger"><span class="i">⚖️</span><div><p>প্রথমবার একটি সতর্কবার্তা আসে: শুধু বৈধ, লাইসেন্সপ্রাপ্ত মাধ্যমে রেমিট্যান্সের কাজ করুন। মালিক মেনে নিলে তবেই এই অংশ চালু হয়। TeleX Pro শুধু হিসাব রাখে; টাকা পাঠায় না।</p></div></div>
+  <figure class="shot"><a href="img/remit-notice.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/remit-notice-sm.webp" srcset="img/remit-notice-sm.webp 760w, img/remit-notice.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="প্রথমবারের আইনি সতর্কবার্তা — মালিক &quot;হ্যাঁ&quot; দিলে তবেই রেমিট্যান্স চালু"></a><figcaption>প্রথমবারের আইনি সতর্কবার্তা — মালিক "হ্যাঁ" দিলে তবেই রেমিট্যান্স চালু</figcaption></figure>
+  <figure class="shot"><a href="img/hub-remit.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/hub-remit-sm.webp" srcset="img/hub-remit-sm.webp 760w, img/hub-remit.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="রেমিট্যান্স মেনু — বিদেশ থেকে এল, বিদেশে পাঠানো, অপেক্ষমাণ, খাতা, আজকের রেট দিন, রেটের তালিকা"></a><figcaption>রেমিট্যান্স মেনু — বিদেশ থেকে এল, বিদেশে পাঠানো, অপেক্ষমাণ, খাতা, আজকের রেট দিন, রেটের তালিকা</figcaption></figure>
+
+  <h3>আজকের রেট দিন (প্রতিদিন একবার)</h3>
+  <p><b>মুদ্রা</b> (যেমন RM — মালয়েশিয়ান রিংগিত), <b>দিক</b>, <b>গ্রাহকের রেট</b> (১ বিদেশি মুদ্রা = কত টাকা), <b>আমার কেনা রেট</b> (লাভ হিসাবের জন্য)।</p>
+  <figure class="shot"><a href="img/remit-rate.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/remit-rate-sm.webp" srcset="img/remit-rate-sm.webp 760w, img/remit-rate.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="আজকের রেট দিন"></a><figcaption>আজকের রেট দিন</figcaption></figure>
+
+  <h3>বিদেশ থেকে এল</h3>
+  <ol class="steps" style="--c:#115E59">
+    <li><b>বিদেশ থেকে এল</b> → মুদ্রা, <b>বিদেশি মুদ্রার পরিমাণ</b>। <b>রেট</b> ও <b>টাকায়</b> নিজে দেখায়।</li>
+    <li>প্রেরকের নাম ও দেশ, প্রাপকের নাম ও মোবাইল, রেফারেন্স/পিন নম্বর।</li>
+    <li><b>সংরক্ষণ করুন</b>। এন্ট্রিটি <b>অপেক্ষমাণ</b> তালিকায় থাকে; এখনো টাকা বের হয়নি।</li>
+    <li>প্রাপককে টাকা দিলে <b>অপেক্ষমাণ</b> তালিকা থেকে <b>দেওয়া হয়েছে</b> চাপুন।</li>
+  </ol>
+  <figure class="shot"><a href="img/remit-in.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/remit-in-sm.webp" srcset="img/remit-in-sm.webp 760w, img/remit-in.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="বিদেশ থেকে এল — RM ১০০, রেট ও টাকায়"></a><figcaption>বিদেশ থেকে এল — RM ১০০, রেট ও টাকায়</figcaption></figure>
+  <div class="result"><b>লাভ</b> = পরিমাণ × (কেনা রেট − গ্রাহকের রেট)। "দেওয়া হয়েছে" চাপলে প্রাপকের টাকা হিসাব থেকে বের হয় ও পার্টনারের কাছ থেকে কেনা রেটে টাকা জমা হয়।</div>
+
+  <h3>বিদেশে পাঠানো</h3>
+  <p><b>বিদেশে পাঠানো</b> → মুদ্রা, পরিমাণ, নাম ও নম্বর, <b>এখন পরিশোধ</b> (পুরো টাকা না পেলে বাকি গ্রাহকের খাতায়), <b>কোন হিসাবে</b>। গ্রাহকের টাকা এন্ট্রির সময়েই জমা হয়। পার্টনারকে টাকা দিলে <b>অপেক্ষমাণ</b> থেকে <b>দেওয়া হয়েছে</b> চাপুন; লাভ = পরিমাণ × (গ্রাহকের রেট − কেনা রেট)।</p>
+  <div class="shots2">
+    <figure class="shot"><a href="img/remit-out.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/remit-out-sm.webp" srcset="img/remit-out-sm.webp 760w, img/remit-out.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="বিদেশে পাঠানো"></a><figcaption>বিদেশে পাঠানো</figcaption></figure>
+    <figure class="shot"><a href="img/list-remit.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/list-remit-sm.webp" srcset="img/list-remit-sm.webp 760w, img/list-remit.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="রেমিট্যান্সের খাতা — অপেক্ষমাণ এন্ট্রিতে &quot;দেওয়া হয়েছে&quot;"></a><figcaption>রেমিট্যান্সের খাতা — অপেক্ষমাণ এন্ট্রিতে "দেওয়া হয়েছে"</figcaption></figure>
+  </div>
+</section>
+
+<section id="ledger" data-nav="গ্রাহক বাকি" data-group="টাকা ও খাতা" data-color="#BE123C">
+  <div class="ch-head" style="--c:#BE123C"><div class="ico">📒</div><span class="ch-num">অধ্যায় ১৪</span><h2>গ্রাহক বাকি (বাকির খাতা)</h2>
+    <p>কার কাছে কত বাকি, কত দিনের পুরনো — আর এক ক্লিকে WhatsApp-এ তাগাদা।</p>
+    <span class="path">মেনু → গ্রাহক বাকি</span></div>
+  <figure class="shot"><a href="img/hub-ledger.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/hub-ledger-sm.webp" srcset="img/hub-ledger-sm.webp 760w, img/hub-ledger.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="গ্রাহক বাকি মেনু — উপরে কতজনের কাছে মোট কত বাকি; বাকি আদায়, বাকি দেওয়া, বাকির তালিকা, নতুন গ্রাহক, কিস্তি, বেশি বাকি যাদের"></a><figcaption>গ্রাহক বাকি মেনু — উপরে কতজনের কাছে মোট কত বাকি; বাকি আদায়, বাকি দেওয়া, বাকির তালিকা, নতুন গ্রাহক, কিস্তি, বেশি বাকি যাদের</figcaption></figure>
+
+  <h3>নতুন গ্রাহক</h3>
+  <p>নাম, মোবাইল, ঠিকানা, রেফারেন্স (কে চেনেন), <b>বাকির সীমা</b> (০ মানে সীমা নেই)। কোনো এন্ট্রিতে বাকি সীমা পেরোলে প্রোগ্রাম সতর্ক করে জিজ্ঞেস করবে "তবুও দেবেন?"।</p>
+  <figure class="shot"><a href="img/customer-new.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/customer-new-sm.webp" srcset="img/customer-new-sm.webp 760w, img/customer-new.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="নতুন গ্রাহক"></a><figcaption>নতুন গ্রাহক</figcaption></figure>
+
+  <h3>বাকি কোথা থেকে আসে</h3>
+  <p>বিক্রি, সার্ভিস, ফ্লেক্সিলোড, কম্পিউটার কাজ, ফটোকপি বা রেমিট্যান্সে পুরো টাকা না পেলে বাকিটা <b>নিজে থেকে</b> গ্রাহকের খাতায় ওঠে। হাতে টাকা ধার দিলে <b>বাকি দেওয়া</b>।</p>
+  <figure class="shot"><a href="img/led-give.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/led-give-sm.webp" srcset="img/led-give-sm.webp 760w, img/led-give.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="বাকি দেওয়া"></a><figcaption>বাকি দেওয়া</figcaption></figure>
+
+  <h3>বাকি আদায়</h3>
+  <ol class="steps" style="--c:#BE123C">
+    <li><b>বাকি আদায়</b> → <b>গ্রাহক</b> বাছুন। <b>এখনকার বাকি</b> দেখাবে।</li>
+    <li><b>কত টাকা দিলেন</b> → <b>কোন হিসাবে এল</b> (ক্যাশ বা ওয়ালেট) → <b>সংরক্ষণ করুন</b>।</li>
+    <li>বাকির চেয়ে বেশি দিলে বাড়তি টাকা অগ্রিম হিসেবে জমা থাকে (প্রোগ্রাম জিজ্ঞেস করবে)।</li>
+  </ol>
+  <figure class="shot"><a href="img/led-pay.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/led-pay-sm.webp" srcset="img/led-pay-sm.webp 760w, img/led-pay.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="বাকি আদায় — গ্রাহক বাছাই করলে এখনকার বাকি দেখায়"></a><figcaption>বাকি আদায় — গ্রাহক বাছাই করলে এখনকার বাকি দেখায়</figcaption></figure>
+
+  <h3>বাকির তালিকা ও তাগাদা</h3>
+  <p><b>বাকির তালিকা</b>: প্রত্যেক গ্রাহকের মোট বাকি, কত দিনের পুরনো ও বাকির সীমা; ফিল্টারে শুধু বাকি আছে বা পুরনো বাকি। গ্রাহক বাছাই করে:</p>
+  <ul class="tick">
+    <li><b>হিসাব বিবরণী</b>: সব লেনদেন (বাকি দিলাম / পেলাম), A4-এ লোগোসহ প্রিন্ট বা PDF।</li>
+    <li><b>WhatsApp তাগাদা</b>: বার্তা লেখা অবস্থায় WhatsApp খোলে, আপনি শুধু Send চাপবেন। ৩ ধরনের বার্তা আছে (সেটিংস → গ্রাহককে বার্তা থেকে বদলানো যায়)।</li>
+    <li><b>SMS তাগাদা</b>: বার্তা কপি হয়, মোবাইলের SMS-এ পেস্ট করুন।</li>
+  </ul>
+  <figure class="shot"><a href="img/list-customers.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/list-customers-sm.webp" srcset="img/list-customers-sm.webp 760w, img/list-customers.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="বাকির তালিকা — নাম, মোবাইল, বাকি, দিন; নিচে তাগাদার বোতাম"></a><figcaption>বাকির তালিকা — নাম, মোবাইল, বাকি, দিন; নিচে তাগাদার বোতাম</figcaption></figure>
+</section>
+
+<section id="supplier" data-nav="সাপ্লায়ার" data-group="টাকা ও খাতা" data-color="#4D7C0F">
+  <div class="ch-head" style="--c:#4D7C0F"><div class="ico">🚚</div><span class="ch-num">অধ্যায় ১৫</span><h2>সাপ্লায়ার</h2>
+    <p>ডিস্ট্রিবিউটর, ডিএসআর ও পাইকারের কাছে দেনা আর তাদের টাকা দেওয়া।</p>
+    <span class="path">মেনু → সাপ্লায়ার</span></div>
+  <figure class="shot"><a href="img/hub-supplier.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/hub-supplier-sm.webp" srcset="img/hub-supplier-sm.webp 760w, img/hub-supplier.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="সাপ্লায়ার মেনু — টাকা দেওয়া, সাপ্লায়ার তালিকা, নতুন সাপ্লায়ার, মাল কেনা, ব্যালান্স কেনা, বাকিতে ব্যালান্স"></a><figcaption>সাপ্লায়ার মেনু — টাকা দেওয়া, সাপ্লায়ার তালিকা, নতুন সাপ্লায়ার, মাল কেনা, ব্যালান্স কেনা, বাকিতে ব্যালান্স</figcaption></figure>
+  <ul class="tick">
+    <li><b>নতুন সাপ্লায়ার</b>: নাম, মোবাইল, ধরন (ডিস্ট্রিবিউটর/ডিএসআর, পাইকার, অন্যান্য), ঠিকানা।</li>
+    <li>দেনা তৈরি হয় বাকিতে <b>মাল কেনা</b>, বাকিতে <b>ব্যালান্স কেনা</b> (ফ্লেক্সিলোড) বা <b>বাকিতে ব্যালান্স</b> (ওয়ালেট) থেকে।</li>
+    <li><b>টাকা দেওয়া</b>: সাপ্লায়ার বাছুন → <b>তাকে দিতে হবে</b> দেখাবে → কত দিলেন → কোন হিসাব থেকে → <b>সংরক্ষণ</b>।</li>
+    <li><b>সাপ্লায়ার তালিকা</b>: প্রত্যেকের দেনা; ডাবল ক্লিকে হিসাব বিবরণী।</li>
+  </ul>
+  <div class="shots2">
+    <figure class="shot"><a href="img/supplier-new.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/supplier-new-sm.webp" srcset="img/supplier-new-sm.webp 760w, img/supplier-new.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="নতুন সাপ্লায়ার"></a><figcaption>নতুন সাপ্লায়ার</figcaption></figure>
+    <figure class="shot"><a href="img/sup-pay.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/sup-pay-sm.webp" srcset="img/sup-pay-sm.webp 760w, img/sup-pay.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="সাপ্লায়ারকে টাকা দেওয়া"></a><figcaption>সাপ্লায়ারকে টাকা দেওয়া</figcaption></figure>
+  </div>
+  <figure class="shot"><a href="img/list-suppliers.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/list-suppliers-sm.webp" srcset="img/list-suppliers-sm.webp 760w, img/list-suppliers.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="সাপ্লায়ার তালিকা — প্রত্যেকের দেনা"></a><figcaption>সাপ্লায়ার তালিকা — প্রত্যেকের দেনা</figcaption></figure>
+</section>
+
+<section id="expense" data-nav="খরচ ও মালিকের টাকা" data-group="টাকা ও খাতা" data-color="#7C2D12">
+  <div class="ch-head" style="--c:#7C2D12"><div class="ico">💰</div><span class="ch-num">অধ্যায় ১৬</span><h2>খরচ ও মালিকের টাকা</h2>
+    <p>দোকান ভাড়া, বেতন, বিদ্যুৎ, চা-নাস্তা — আর মালিকের দেওয়া-নেওয়া টাকা।</p>
+    <span class="path">মেনু → খরচ</span></div>
+  <figure class="shot"><a href="img/hub-expense.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/hub-expense-sm.webp" srcset="img/hub-expense-sm.webp 760w, img/hub-expense.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="খরচ মেনু — উপরে আজকের ও এই মাসের খরচ; খরচ, মালিক টাকা দিলেন, মালিক টাকা নিলেন, খাতা, খাত, রিপোর্ট"></a><figcaption>খরচ মেনু — উপরে আজকের ও এই মাসের খরচ; খরচ, মালিক টাকা দিলেন, মালিক টাকা নিলেন, খাতা, খাত, রিপোর্ট</figcaption></figure>
+  <h3>খরচ লেখা</h3>
+  <ol class="steps" style="--c:#7C2D12">
+    <li><b>খরচ</b> → <b>খাত</b> বাছুন (দোকান ভাড়া, বিদ্যুৎ বিল, কর্মচারীর বেতন, চা-নাস্তা, যাতায়াত, ইন্টারনেট, অন্যান্য)।</li>
+    <li><b>টাকার পরিমাণ</b> → <b>কোন হিসাব থেকে</b> (সাধারণত ক্যাশ) → নোট (ইচ্ছা হলে) → <b>সংরক্ষণ করুন</b>।</li>
+  </ol>
+  <figure class="shot"><a href="img/expense.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/expense-sm.webp" srcset="img/expense-sm.webp 760w, img/expense.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="খরচ — খাত, টাকা, কোন হিসাব থেকে"></a><figcaption>খরচ — খাত, টাকা, কোন হিসাব থেকে</figcaption></figure>
+  <p>খরচ নিট লাভ থেকে বাদ যায়। নতুন খাত যোগ: <b>খরচের খাত</b>। সব খরচ দেখতে: <b>খরচের খাতা</b>।</p>
+  <figure class="shot"><a href="img/list-expense.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/list-expense-sm.webp" srcset="img/list-expense-sm.webp 760w, img/list-expense.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="খরচের খাতা"></a><figcaption>খরচের খাতা</figcaption></figure>
+  <h3>মালিকের টাকা</h3>
+  <div class="grid2">
+    <div class="box"><h4 class="in">⬇ মালিক টাকা দিলেন</h4><p>মালিক নিজের পকেট থেকে দোকানে টাকা দিলেন (মূলধন)।</p></div>
+    <div class="box"><h4 class="out">⬆ মালিক টাকা নিলেন</h4><p>মালিক দোকান থেকে নিজের জন্য নিলেন।</p></div>
+  </div>
+  <p>এগুলো খরচ নয়, লাভও নয়; রিপোর্টে "মালিকের লেনদেন" হিসেবে আলাদা দেখায়।</p>
+  <figure class="shot"><a href="img/owner-in.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/owner-in-sm.webp" srcset="img/owner-in-sm.webp 760w, img/owner-in.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="মালিক টাকা দিলেন"></a><figcaption>মালিক টাকা দিলেন</figcaption></figure>
+</section>
+
+<section id="transfer" data-nav="টাকা স্থানান্তর / ব্যালান্স কেনা" data-group="টাকা ও খাতা" data-color="#1D4ED8">
+  <div class="ch-head" style="--c:#1D4ED8"><div class="ico">🔁</div><span class="ch-num">অধ্যায় ১৭</span><h2>টাকা স্থানান্তর / ব্যালান্স কেনা</h2>
+    <p>ক্যাশ দিয়ে ওয়ালেটে ব্যালান্স কেনা, ওয়ালেট থেকে ব্যাংকে, এক ওয়ালেট থেকে অন্যটিতে, বা ডিস্ট্রিবিউটরের কাছ থেকে বাকিতে ব্যালান্স।</p>
+    <span class="path">মেনু → মোবাইল ব্যাংকিং → টাকা স্থানান্তর / ব্যালান্স কেনা</span></div>
+  <p>হোমে কোনো হিসাবের "ব্যালান্স কম" সতর্কবার্তায় চাপলেও এই পর্দা খোলে।</p>
+  <ol class="steps" style="--c:#1D4ED8">
+    <li><b>টাকা দেওয়া হয়েছে কি?</b> — হ্যাঁ, দিয়েছি / বাকিতে (সাপ্লায়ার)।</li>
+    <li><b>কোথা থেকে</b> ও <b>কোথায়</b> — রঙিন বোতাম থেকে বাছুন।</li>
+    <li><b>টাকার পরিমাণ</b>, <b>চার্জ/ফি</b> (যেমন ব্যাংকে পাঠানোর চার্জ; খরচে ধরা হয়)।</li>
+    <li>বাকিতে হলে <b>সাপ্লায়ার</b> → <b>সংরক্ষণ করুন</b>।</li>
+  </ol>
+  <figure class="shot"><a href="img/transfer.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/transfer-sm.webp" srcset="img/transfer-sm.webp 760w, img/transfer.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="টাকা স্থানান্তর — কোথা থেকে: ক্যাশ, কোথায়: বিকাশ"></a><figcaption>টাকা স্থানান্তর — কোথা থেকে: ক্যাশ, কোথায়: বিকাশ</figcaption></figure>
+  <div class="tbl"><table>
+    <tr><th>কোথা থেকে → কোথায়</th><th>প্রোগ্রাম যা ধরে নেয়</th></tr>
+    <tr><td>ক্যাশ → ওয়ালেট</td><td>ব্যালান্স কেনা</td></tr>
+    <tr><td>ওয়ালেট → ক্যাশ</td><td>ব্যালান্স থেকে ক্যাশ</td></tr>
+    <tr><td>যেকোনো → ব্যাংক</td><td>ব্যাংকে জমা</td></tr>
+    <tr><td>ব্যাংক → যেকোনো</td><td>ব্যাংক থেকে তোলা</td></tr>
+    <tr><td>বাকিতে (সাপ্লায়ার)</td><td>বাকিতে ব্যালান্স — সাপ্লায়ারের খাতায় দেনা</td></tr>
+    <tr><td>অন্য সব</td><td>হিসাব বদল</td></tr>
+  </table></div>
+</section>
+
+<section id="closing" data-nav="দিন শেষের হিসাব" data-group="টাকা ও খাতা" data-color="#475569">
+  <div class="ch-head" style="--c:#1E293B"><div class="ico">🔒</div><span class="ch-num">অধ্যায় ১৮</span><h2>দিন শেষের হিসাব</h2>
+    <p>প্রতিদিন দোকান বন্ধের আগে ৫ মিনিট: ড্রয়ারের নোট গুনে আর ওয়ালেটের আসল ব্যালান্স লিখে হিসাব মেলান।</p>
+    <span class="path">মেনু → দিন শেষ</span></div>
+  <figure class="shot"><a href="img/hub-closing.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/hub-closing-sm.webp" srcset="img/hub-closing-sm.webp 760w, img/hub-closing.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="দিন শেষ মেনু — আজকের দিন শেষ, গতকালের দিন শেষ, বন্ধ দিন খুলুন (মালিক), সারসংক্ষেপ, দিন শেষের তালিকা, ওয়ালেট ব্যালান্স মেলানো"></a><figcaption>দিন শেষ মেনু — আজকের দিন শেষ, গতকালের দিন শেষ, বন্ধ দিন খুলুন (মালিক), সারসংক্ষেপ, দিন শেষের তালিকা, ওয়ালেট ব্যালান্স মেলানো</figcaption></figure>
+  <p><b>আজকের দিন শেষ</b> চাপলে পুরো স্ক্রিন জুড়ে দিন শেষের পর্দা খোলে। তিন ভাগ:</p>
+  <div class="cards">
+    <div class="card" style="--c:#166534"><span class="e">💵</span><b>বাঁয়ে: ক্যাশ গোনা</b><small>নোট | কয়টি | টাকা — নিচে মোট ক্যাশ</small></div>
+    <div class="card" style="--c:#E2136E"><span class="e">📱</span><b>মাঝে: ওয়ালেট ব্যালান্স</b><small>ওয়ালেট | হিসাবে আছে | আসল ব্যালান্স | পার্থক্য</small></div>
+    <div class="card" style="--c:#002758"><span class="e">⚖️</span><b>ডানে: ফলাফল</b><small>থাকার কথা, গুনে পাওয়া, পার্থক্য ও কারণ</small></div>
+  </div>
+  <figure class="shot"><a href="img/closing.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/closing-sm.webp" srcset="img/closing-sm.webp 760w, img/closing.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="738" loading="lazy" decoding="async" alt="দিন শেষের হিসাব — ক্যাশ গোনা, ওয়ালেট ব্যালান্স (মিললে সবুজ ✓), ডানে থাকার কথা / গুনে পাওয়া / পার্থক্য"></a><figcaption>দিন শেষের হিসাব — ক্যাশ গোনা, ওয়ালেট ব্যালান্স (মিললে সবুজ ✓), ডানে থাকার কথা / গুনে পাওয়া / পার্থক্য</figcaption></figure>
+
+  <h3>ধাপে ধাপে</h3>
+  <ol class="steps" style="--c:#0F172A">
+    <li><b>আজকের দিন শেষ</b> চাপুন (ভুলে গেলে পরদিন <b>গতকালের দিন শেষ</b>)।</li>
+    <li><b>নোট গুনুন</b>: ড্রয়ারের ১০০০, ৫০০, ২০০, ১০০, ৫০, ২০, ১০ টাকার নোট কয়টি — প্রতিটির ঘরে সংখ্যা লিখুন। <b>খুচরা</b> (৫, ২, ১ টাকা ও কয়েন) টাকায় লিখুন। লেখার সাথে সাথে মোট বদলায়।</li>
+    <li>ডানে দেখবেন: <b>থাকার কথা</b> (প্রোগ্রামের হিসাবে), <b>গুনে পাওয়া</b>, <b>পার্থক্য</b>। মিললে <span class="in">সবুজ</span>, বেশি হলে হলুদ, কম হলে <span class="out">লাল</span>।</li>
+    <li><b>আসল ব্যালান্স</b>: প্রতিটি ওয়ালেট ও অপারেটরের মোবাইলে যা দেখাচ্ছে লিখুন; পাশে <b>হিসাবে আছে</b> ও পার্থক্য দেখাবে। উপরে লেখা থাকে কয়টি ওয়ালেট মিলেছে।</li>
+    <li>পার্থক্য থাকলে <b>কারণ</b> লিখতেই হবে (যেমন "Rocket fee 59, GP bonus 36")। পার্থক্যটি "সমন্বয়" হিসেবে ওঠে, যাতে কাল সকালে হিসাব আর ড্রয়ার সমান থাকে।</li>
+    <li><b>দিন বন্ধ (লক) করুন</b> টিক দিন। এরপর এই দিনে কোনো নতুন এন্ট্রি বা বাতিল করা যাবে না।</li>
+    <li><b>দিন শেষ করুন</b> চাপুন। তারপর <b>প্রিন্ট</b>, <b>PDF সংরক্ষণ</b> বা <b>মালিককে WhatsApp-এ পাঠান</b> (দিনের সারাংশ লেখা অবস্থায় WhatsApp খোলে)।</li>
+  </ol>
+  <figure class="shot"><a href="img/closing-locked.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/closing-locked-sm.webp" srcset="img/closing-locked-sm.webp 760w, img/closing-locked.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="738" loading="lazy" decoding="async" alt="বন্ধ করা দিন — একই চেহারায় দেখা যায়; বন্ধ দিন খুলুন (মালিক), WhatsApp, PDF, প্রিন্ট"></a><figcaption>বন্ধ করা দিন — একই চেহারায় দেখা যায়; বন্ধ দিন খুলুন (মালিক), WhatsApp, PDF, প্রিন্ট</figcaption></figure>
+
+  <h3 id="closing-unlock">বন্ধ দিন খুলুন (শুধু মালিক)</h3>
+  <p>বন্ধ দিনে কিছু ঠিক করতে হলে <b>বন্ধ দিন খুলুন (মালিক)</b> → তারিখ → মালিকের পিন। ঠিক করার পর আবার দিন শেষ করুন; নতুন দিন শেষ আগেরটির জায়গা নেয়।</p>
+  <h3>সারসংক্ষেপ ও তালিকা</h3>
+  <ul class="tick">
+    <li><b>সারসংক্ষেপ</b>: কোনো দিনের বিক্রি, লাভ, খরচ, ক্যাশ ও প্রতিটি হিসাবের ব্যালান্স।</li>
+    <li><b>দিন শেষের তালিকা</b>: সব দিনের থাকার কথা, গুনে পাওয়া, পার্থক্য, কারণ ও বন্ধ কিনা।</li>
+    <li>দিন শেষ না করলে পরদিন হোমের সতর্কবার্তায় মনে করিয়ে দেয়।</li>
+  </ul>
+</section>
+
+<section id="reports" data-nav="রিপোর্ট" data-group="রিপোর্ট ও সেটিংস" data-color="#1E3A8A">
+  <div class="ch-head" style="--c:#1E3A8A"><div class="ico">📊</div><span class="ch-num">অধ্যায় ১৯</span><h2>রিপোর্ট</h2>
+    <p>১১ ধরনের রিপোর্ট — যেকোনো সময়ের। লাইসেন্সের মেয়াদ শেষ হলেও রিপোর্ট, প্রিন্ট ও PDF সবসময় চলে।</p>
+    <span class="path">মেনু → রিপোর্ট</span></div>
+  <figure class="shot"><a href="img/hub-report.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/hub-report-sm.webp" srcset="img/hub-report-sm.webp 760w, img/hub-report.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="রিপোর্ট মেনু — প্রতিটি রিপোর্ট আলাদা টাইলে"></a><figcaption>রিপোর্ট মেনু — প্রতিটি রিপোর্ট আলাদা টাইলে</figcaption></figure>
+  <h3>রিপোর্ট দেখা</h3>
+  <ol class="steps" style="--c:#1E3A8A">
+    <li>মেনু থেকে রিপোর্ট বাছুন। রিপোর্টটি একটি পাতায় খোলে।</li>
+    <li>উপরের বোতাম দিয়ে সময় বদলান: <b>আজ</b>, <b>গতকাল</b>, <b>৭ দিন</b>, <b>এই মাস</b>, <b>গত মাস</b>, <b>এই বছর</b>, অথবা <b>তারিখ দিন</b> (শুরুর ও শেষ তারিখ)।</li>
+    <li><b>প্রিন্ট</b> বা <b>PDF সংরক্ষণ</b>। <b>রিপোর্ট বাছুন</b> দিয়ে অন্য রিপোর্ট, <b>হোম</b> দিয়ে ফেরত।</li>
+  </ol>
+  <figure class="shot"><a href="img/rep-summary.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/rep-summary-sm.webp" srcset="img/rep-summary-sm.webp 760w, img/rep-summary.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="সারসংক্ষেপ রিপোর্ট — উপরে সময়ের বোতাম, বিক্রি, লাভ, খরচ, নিট লাভ ও কাজভিত্তিক টেবিল"></a><figcaption>সারসংক্ষেপ রিপোর্ট — উপরে সময়ের বোতাম, বিক্রি, লাভ, খরচ, নিট লাভ ও কাজভিত্তিক টেবিল</figcaption></figure>
+
+  <h3>কোন রিপোর্টে কী</h3>
+  <div class="tbl"><table>
+    <tr><th>রিপোর্ট</th><th>কী দেখায়</th></tr>
+    <tr><td><span class="chip" style="--c:#1E3A8A">সারসংক্ষেপ</span></td><td>মোট বিক্রি, লাভ, খরচ, নিট লাভ; কাজভিত্তিক বিক্রি ও লাভ; হিসাবভিত্তিক টাকা; মালিকের লেনদেন; সমন্বয়</td></tr>
+    <tr><td><span class="chip" style="--c:#002758">দৈনিক খাতা</span></td><td>সময়ের সব এন্ট্রি তারিখ ও সময় অনুযায়ী, কে দিয়েছেন, বাতিল কিনা</td></tr>
+    <tr><td><span class="chip" style="--c:#15803D">কোন কাজে কত লাভ</span></td><td>কোন কাজ থেকে কত লাভ, চার্টসহ</td></tr>
+    <tr><td><span class="chip" style="--c:#7C2D12">খরচের রিপোর্ট</span></td><td>খাতভিত্তিক খরচ, চার্টসহ</td></tr>
+    <tr><td><span class="chip" style="--c:#02782D">মাসভিত্তিক তুলনা</span></td><td>শেষ ৬ মাসের বিক্রি, লাভ, খরচ পাশাপাশি</td></tr>
+    <tr><td><span class="chip" style="--c:#0F766E">বেশি বিক্রিত পণ্য</span></td><td>কোন পণ্য কত বিক্রি ও লাভ</td></tr>
+    <tr><td><span class="chip" style="--c:#BE123C">বেশি বাকি যাদের</span></td><td>কার কাছে কত বাকি, কত দিনের পুরনো</td></tr>
+    <tr><td><span class="chip" style="--c:#4338CA">কর্মচারীর কাজ</span></td><td>কে কয়টি এন্ট্রি দিয়েছেন ও কত টাকার</td></tr>
+    <tr><td><span class="chip" style="--c:#166534">হিসাবের খাতা</span></td><td>একটি হিসাবের (ক্যাশ, বিকাশ …) শুরুর ব্যালান্স, প্রতিটি জমা-খরচ ও শেষ ব্যালান্স</td></tr>
+    <tr><td><span class="chip" style="--c:#7C3AED">স্টক রিপোর্ট</span></td><td>প্রতিটি পণ্যের স্টক, গড় কেনা দাম ও মোট মূল্য</td></tr>
+    <tr><td><span class="chip" style="--c:#0F172A">দিন শেষের তালিকা</span></td><td>প্রতিদিনের থাকার কথা, গুনে পাওয়া, পার্থক্য ও কারণ</td></tr>
+  </table></div>
+  <div class="shots2">
+    <figure class="shot"><a href="img/rep-daybook.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/rep-daybook-sm.webp" srcset="img/rep-daybook-sm.webp 760w, img/rep-daybook.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="দৈনিক খাতা"></a><figcaption>দৈনিক খাতা</figcaption></figure>
+    <figure class="shot"><a href="img/rep-modprofit.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/rep-modprofit-sm.webp" srcset="img/rep-modprofit-sm.webp 760w, img/rep-modprofit.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="কোন কাজে কত লাভ"></a><figcaption>কোন কাজে কত লাভ</figcaption></figure>
+    <figure class="shot"><a href="img/rep-modprofit-2.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/rep-modprofit-2-sm.webp" srcset="img/rep-modprofit-2-sm.webp 760w, img/rep-modprofit-2.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="কোন কাজে কত লাভ — নিচে চার্ট"></a><figcaption>কোন কাজে কত লাভ — নিচে চার্ট</figcaption></figure>
+    <figure class="shot"><a href="img/rep-expense.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/rep-expense-sm.webp" srcset="img/rep-expense-sm.webp 760w, img/rep-expense.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="খরচের রিপোর্ট"></a><figcaption>খরচের রিপোর্ট</figcaption></figure>
+    <figure class="shot"><a href="img/rep-monthcmp.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/rep-monthcmp-sm.webp" srcset="img/rep-monthcmp-sm.webp 760w, img/rep-monthcmp.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="মাসভিত্তিক তুলনা"></a><figcaption>মাসভিত্তিক তুলনা</figcaption></figure>
+    <figure class="shot"><a href="img/rep-topitems.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/rep-topitems-sm.webp" srcset="img/rep-topitems-sm.webp 760w, img/rep-topitems.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="বেশি বিক্রিত পণ্য"></a><figcaption>বেশি বিক্রিত পণ্য</figcaption></figure>
+    <figure class="shot"><a href="img/rep-topdebt.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/rep-topdebt-sm.webp" srcset="img/rep-topdebt-sm.webp 760w, img/rep-topdebt.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="বেশি বাকি যাদের"></a><figcaption>বেশি বাকি যাদের</figcaption></figure>
+    <figure class="shot"><a href="img/rep-staff.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/rep-staff-sm.webp" srcset="img/rep-staff-sm.webp 760w, img/rep-staff.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="কর্মচারীর কাজ"></a><figcaption>কর্মচারীর কাজ</figcaption></figure>
+    <figure class="shot"><a href="img/rep-account.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/rep-account-sm.webp" srcset="img/rep-account-sm.webp 760w, img/rep-account.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="হিসাবের খাতা (ক্যাশ)"></a><figcaption>হিসাবের খাতা (ক্যাশ)</figcaption></figure>
+    <figure class="shot"><a href="img/rep-stock.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/rep-stock-sm.webp" srcset="img/rep-stock-sm.webp 760w, img/rep-stock.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="স্টক রিপোর্ট"></a><figcaption>স্টক রিপোর্ট</figcaption></figure>
+    <figure class="shot"><a href="img/rep-closings.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/rep-closings-sm.webp" srcset="img/rep-closings-sm.webp 760w, img/rep-closings.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="দিন শেষের তালিকা"></a><figcaption>দিন শেষের তালিকা</figcaption></figure>
+  </div>
+  <div class="note info"><span class="i">ℹ️</span><div><p>লাভের অংশ দেখতে পান মালিক, বা মালিক যে কর্মচারীকে অনুমতি দিয়েছেন।</p></div></div>
+</section>
+
+<section id="print" data-nav="রসিদ, প্রিন্ট ও PDF" data-group="রিপোর্ট ও সেটিংস" data-color="#475569">
+  <div class="ch-head" style="--c:#334155"><div class="ico">🖨️</div><span class="ch-num">অধ্যায় ২০</span><h2>রসিদ, প্রিন্ট ও PDF</h2>
+    <p>প্রতিটি এন্ট্রির রসিদ, দিন শেষের সারাংশ, গ্রাহকের হিসাব বিবরণী ও রিপোর্ট — কাগজে বা PDF-এ।</p></div>
+  <ul class="tick">
+    <li>প্রতিটি এন্ট্রির পর রসিদ প্রিন্ট করবেন কিনা জিজ্ঞেস করে (সেটিংস → প্রিন্ট ও রসিদ থেকে বন্ধ করা যায়)।</li>
+    <li>পুরনো এন্ট্রির রসিদ: এন্ট্রি খুলে <b>প্রিন্ট</b>।</li>
+    <li><b>রসিদের কাগজ</b>: A4, থার্মাল ৮০ মিমি বা থার্মাল ৫৮ মিমি। থার্মাল প্রিন্টারে সাদা-কালো লোগো ছাপা হয়।</li>
+    <li>রসিদে দোকানের নাম, ঠিকানা, মোবাইল, লোগো, এন্ট্রির বিবরণ, টাকা কথায়, আর নিচে প্রোগ্রামের নাম ও ভার্সন।</li>
+    <li><b>পরীক্ষামূলক প্রিন্ট</b> দিয়ে কাগজ ঠিক আছে কিনা দেখুন।</li>
+  </ul>
+  <div class="grid2">
+    <div class="box"><h4>🧾 কী কী প্রিন্ট হয়</h4><p>এন্ট্রির রসিদ, সার্ভিস জমার স্লিপ (জব নম্বর ও শর্তাবলি), দিন শেষের সারাংশ (A4), গ্রাহকের হিসাব বিবরণী, মোবাইল ব্যাংকিং রেজিস্টার ও সব রিপোর্ট।</p></div>
+    <div class="box"><h4>📄 PDF</h4><p>যেকোনো প্রিন্টের বদলে <b>PDF সংরক্ষণ</b> চাপলে ফাইল হিসেবে রাখা যায় — WhatsApp বা ই-মেইলে পাঠানোর জন্য সুবিধা।</p></div>
+  </div>
+</section>
+
+<section id="settings" data-nav="সেটিংস" data-group="রিপোর্ট ও সেটিংস" data-color="#475569">
+  <div class="ch-head" style="--c:#475569"><div class="ico">⚙️</div><span class="ch-num">অধ্যায় ২১</span><h2>সেটিংস</h2>
+    <p>দোকানের তথ্য, চালু কাজ, কর্মচারী ও পিন, হিসাব, কমিশন রেট, প্রিন্ট, বার্তা ও ব্যাকআপ। সেটিংস মালিকের কাজ (মালিক অনুমতি দিলে কর্মচারীও পারেন)।</p>
+    <span class="path">মেনু → সেটিংস</span></div>
+  <figure class="shot"><a href="img/hub-settings.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/hub-settings-sm.webp" srcset="img/hub-settings-sm.webp 760w, img/hub-settings.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="সেটিংস মেনু — সব সেটিংস টাইলে, নিচে লাইসেন্স ও লগআউট"></a><figcaption>সেটিংস মেনু — সব সেটিংস টাইলে, নিচে লাইসেন্স ও লগআউট</figcaption></figure>
+  <div class="tbl"><table>
+    <tr><th>টাইল</th><th>কী বদলানো যায়</th></tr>
+    <tr><td><b>দোকানের তথ্য</b></td><td>দোকানের নাম, মালিকের নাম, মোবাইল, মালিকের WhatsApp নম্বর (দিন শেষের সারাংশ এখানে যায়), ঠিকানা</td></tr>
+    <tr><td><b>কোন কাজগুলো চালু</b></td><td>যে কাজ দোকানে হয় না, টিক তুলে দিলে সব জায়গা থেকে লুকিয়ে যায়; পুরনো তথ্য থাকে</td></tr>
+    <tr><td><b>ব্যবহারকারী ও পিন</b></td><td>নতুন কর্মচারী, পিন বদল, অনুমতি (বাতিল, রেট বদল, লাভ দেখা, সেটিংস)</td></tr>
+    <tr><td><b>হিসাব (ওয়ালেট, অপারেটর, ব্যাংক)</b></td><td>নতুন ওয়ালেট/অপারেটর/ব্যাংক যোগ, রঙ, কম ব্যালান্স সীমা, ক্রম</td></tr>
+    <tr><td><b>কমিশন রেট</b></td><td>মোবাইল ব্যাংকিং ও ফ্লেক্সিলোডের নতুন রেট ও কবে থেকে; পুরনো রেটের ইতিহাস থাকে</td></tr>
+    <tr><td><b>মোবাইল নম্বর ও অপারেটর</b></td><td>নম্বরের শুরু (০১৭, ০১৩ …) কোন অপারেটরের</td></tr>
+    <tr><td><b>সাধারণ নিয়ম</b></td><td>সংখ্যা বাংলা (১২৩) না ইংরেজি (123); কত টাকায় এনআইডি লাগবে; কত টাকার বেশি হলে নিশ্চিত করতে বলবে; কত মিনিট পর লক; সার্ভিসের দিন ও ওয়ারেন্টি; বিলের চার্জ; TrxID বাধ্যতামূলক; কমিশন ওয়ালেটে জমা; পার্টস ক্যাশ থেকে</td></tr>
+    <tr><td><b>প্রিন্ট ও রসিদ</b></td><td>কাগজ (A4 / ৮০ মিমি / ৫৮ মিমি), প্রিন্টের আগে দেখাবে, লোগো, প্রতিবার জিজ্ঞেস, কয় কপি, রসিদের নিচের লেখা, পরীক্ষামূলক প্রিন্ট</td></tr>
+    <tr><td><b>গ্রাহককে বার্তা</b></td><td>বাকির তাগাদা ও সার্ভিস তৈরির বার্তা, সার্ভিস স্লিপের শর্তাবলি; <b>আগের লেখা ফিরিয়ে আনুন</b></td></tr>
+    <tr><td><b>ব্যাকআপ ও নতুন বছর</b></td><td>এখনই ব্যাকআপ, অতিরিক্ত কপির ফোল্ডার, ব্যাকআপ থেকে ফেরত, নতুন বছর শুরু — <a href="#backup">বিস্তারিত</a></td></tr>
+    <tr><td><b>কে কী বদলেছে (অডিট)</b></td><td>শুধু মালিক: কে কখন কী এন্ট্রি, বদল বা বাতিল করেছেন</td></tr>
+    <tr><td><b>লাইসেন্স খুলুন</b> / <b>লগআউট</b></td><td><a href="#license">লাইসেন্স পর্দা</a>; লগআউট</td></tr>
+  </table></div>
+  <div class="shots2">
+    <figure class="shot"><a href="img/set-shop.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/set-shop-sm.webp" srcset="img/set-shop-sm.webp 760w, img/set-shop.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="দোকানের তথ্য"></a><figcaption>দোকানের তথ্য</figcaption></figure>
+    <figure class="shot"><a href="img/set-modules.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/set-modules-sm.webp" srcset="img/set-modules-sm.webp 760w, img/set-modules.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="কোন কাজগুলো চালু"></a><figcaption>কোন কাজগুলো চালু</figcaption></figure>
+    <figure class="shot"><a href="img/list-users.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/list-users-sm.webp" srcset="img/list-users-sm.webp 760w, img/list-users.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="ব্যবহারকারী ও পিন"></a><figcaption>ব্যবহারকারী ও পিন</figcaption></figure>
+    <figure class="shot"><a href="img/list-accounts.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/list-accounts-sm.webp" srcset="img/list-accounts-sm.webp 760w, img/list-accounts.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="হিসাব (ওয়ালেট, অপারেটর, ব্যাংক)"></a><figcaption>হিসাব (ওয়ালেট, অপারেটর, ব্যাংক)</figcaption></figure>
+    <figure class="shot"><a href="img/set-general.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/set-general-sm.webp" srcset="img/set-general-sm.webp 760w, img/set-general.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="সাধারণ নিয়ম — বাংলা/ইংরেজি সংখ্যা, এনআইডি সীমা, লক হওয়ার মিনিট"></a><figcaption>সাধারণ নিয়ম — বাংলা/ইংরেজি সংখ্যা, এনআইডি সীমা, লক হওয়ার মিনিট</figcaption></figure>
+    <figure class="shot"><a href="img/set-print.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/set-print-sm.webp" srcset="img/set-print-sm.webp 760w, img/set-print.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="প্রিন্ট ও রসিদ"></a><figcaption>প্রিন্ট ও রসিদ</figcaption></figure>
+    <figure class="shot"><a href="img/set-templates.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/set-templates-sm.webp" srcset="img/set-templates-sm.webp 760w, img/set-templates.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="গ্রাহককে বার্তা"></a><figcaption>গ্রাহককে বার্তা</figcaption></figure>
+    <figure class="shot"><a href="img/list-audit.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/list-audit-sm.webp" srcset="img/list-audit-sm.webp 760w, img/list-audit.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="কে কী বদলেছে (অডিট)"></a><figcaption>কে কী বদলেছে (অডিট)</figcaption></figure>
+  </div>
+</section>
+
+<section id="backup" data-nav="ব্যাকআপ ও নতুন বছর" data-group="রিপোর্ট ও সেটিংস" data-color="#4338CA">
+  <div class="ch-head" style="--c:#4338CA"><div class="ico">💾</div><span class="ch-num">অধ্যায় ২২</span><h2>ব্যাকআপ ও নতুন বছর</h2>
+    <p>আপনার তথ্য নিরাপদ রাখার নিয়ম — ফাইল বন্ধ করলেই নিজে থেকে ব্যাকআপ হয়।</p>
+    <span class="path">মেনু → সেটিংস → ব্যাকআপ ও নতুন বছর</span></div>
+  <figure class="shot"><a href="img/set-backup.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/set-backup-sm.webp" srcset="img/set-backup-sm.webp 760w, img/set-backup.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="ব্যাকআপ ও নতুন বছর পর্দা"></a><figcaption>ব্যাকআপ ও নতুন বছর পর্দা</figcaption></figure>
+  <h3>ব্যাকআপ</h3>
+  <ul class="tick">
+    <li>ফাইল বন্ধ করলেই ফাইলের পাশে <code>TeleX_Pro_Backup</code> ফোল্ডারে তারিখসহ একটি কপি হয় (শেষ ৩০টি রাখা হয়)।</li>
+    <li>বাঁয়ের মেনুর <b>ব্যাকআপ</b> বা <b>সেটিংস → ব্যাকআপ ও নতুন বছর → এখনই ব্যাকআপ</b>।</li>
+    <li><b>অতিরিক্ত কপি</b>: পেনড্রাইভ বা Google Drive-এর ফোল্ডার দিন (<b>ফোল্ডার বাছাই</b>)। কম্পিউটার নষ্ট হলেও তথ্য থাকবে।</li>
+    <li>৩ দিনের বেশি ব্যাকআপ না হলে হোমে সতর্কবার্তা আসে।</li>
+  </ul>
+  <h3>ব্যাকআপ থেকে ফেরত</h3>
+  <p><b>ব্যাকআপ থেকে ফেরত</b> → মালিকের পিন → ব্যাকআপ ফাইল বাছুন → নিশ্চিত করুন। ফেরতের আগে এখনকার তথ্যের একটি ব্যাকআপ নিজে থেকে নেওয়া হয়, তাই ভুল ফাইল বাছলেও কিছু হারায় না।</p>
+  <h3>নতুন বছর শুরু</h3>
+  <p>অনেক পুরনো এন্ট্রিতে ফাইল ভারী হলে (সাধারণত বছরে একবার):</p>
+  <ol class="steps" style="--c:#4338CA">
+    <li><b>নতুন বছর শুরু</b> → কোন তারিখ পর্যন্ত পুরনো বছর ধরবেন লিখুন → মালিকের পিন।</li>
+    <li>পুরো ফাইলের একটি কপি <code>TeleX_Pro_Archive</code> ফোল্ডারে রাখা হয় — পুরনো সব হিসাব সেখানে দেখা যাবে।</li>
+    <li>চালু ফাইলে থাকে: প্রতিটি হিসাবের শুরুর ব্যালান্স, গ্রাহকের না-শোধ বাকি (আসল তারিখসহ), সাপ্লায়ারের দেনা, স্টক ও গড় দাম, চলমান সার্ভিস, অপেক্ষমাণ রেমিট্যান্স ও বাকি থাকা কিস্তি।</li>
+    <li>সেই তারিখের আগের দিনে আর এন্ট্রি দেওয়া যায় না।</li>
+  </ol>
+  <div class="note tip"><span class="i">💡</span><div><p>সপ্তাহে অন্তত একবার পেনড্রাইভ বা Google Drive-এ অতিরিক্ত কপি রাখুন। কম্পিউটার নষ্ট হলে এটাই আপনার হিসাব বাঁচাবে।</p></div></div>
+</section>
+
+<section id="license" data-nav="লাইসেন্স ও নবায়ন" data-group="রিপোর্ট ও সেটিংস" data-color="#B45309">
+  <div class="ch-head" style="--c:#B45309"><div class="ico">🔑</div><span class="ch-num">অধ্যায় ২৩</span><h2>লাইসেন্স ও নবায়ন</h2>
+    <p>প্ল্যান: ৩ মাস, ৬ মাস, ১ বছর ও আজীবন। মেয়াদ শেষ হলেও আপনার তথ্য কখনো আটকায় না।</p>
+    <span class="path">মেনু → সেটিংস → লাইসেন্স খুলুন</span></div>
+  <figure class="shot"><a href="img/lic-screen.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/lic-screen-sm.webp" srcset="img/lic-screen-sm.webp 760w, img/lic-screen.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="লাইসেন্স পর্দা — অবস্থা, প্ল্যান, মেয়াদ ও বোতাম (ব্যক্তিগত তথ্য ধূসর করে ঢাকা)"></a><figcaption>লাইসেন্স পর্দা — অবস্থা, প্ল্যান, মেয়াদ ও বোতাম (ব্যক্তিগত তথ্য ধূসর করে ঢাকা)</figcaption></figure>
+  <div class="tbl"><table>
+    <tr><th>বোতাম</th><th>কাজ</th></tr>
+    <tr><td><b>সক্রিয় করুন</b></td><td>লাইসেন্স কী দিয়ে চালু (ইন্টারনেট লাগে)</td></tr>
+    <tr><td><b>এখনই যাচাই</b></td><td>সার্ভারের সাথে লাইসেন্স মিলিয়ে নেওয়া</td></tr>
+    <tr><td><b>নিষ্ক্রিয় করুন</b></td><td>নতুন কম্পিউটারে নেওয়ার আগে পুরনোটি থেকে সরানো</td></tr>
+    <tr><td><b>ডিভাইস রিসেট অনুরোধ</b></td><td>পুরনো কম্পিউটার নষ্ট হলে</td></tr>
+    <tr><td><b>আইডি কপি করুন</b></td><td>সাপোর্টে পাঠানোর জন্য ডিভাইস আইডি কপি</td></tr>
+  </table></div>
+  <ul class="tick">
+    <li>বাঁয়ের মেনুর উপরে প্ল্যান ও কত দিন বাকি দেখায়। মেয়াদ শেষের ৭ দিন আগে <b>নবায়ন করুন</b> বার্তা আসে।</li>
+    <li>ইন্টারনেট ছাড়া চলে; তবে ৭ দিনে অন্তত একবার ইন্টারনেটে যুক্ত হয়ে ফাইল খুলুন বা <b>এখনই যাচাই</b> চাপুন।</li>
+    <li>মেয়াদ শেষ হলে বা ৭ দিনের বেশি অফলাইন থাকলে নতুন এন্ট্রি বন্ধ হয়; <b>আপনার সব তথ্য দেখা, রিপোর্ট, প্রিন্ট, PDF ও ব্যাকআপ চলতে থাকে।</b> নতুন কী দিলে সাথে সাথে চালু।</li>
+  </ul>
+  <h3>কেনা বা নবায়ন</h3>
+  <p><b>নবায়ন করুন</b> / <b>TeleX Pro কিনুন</b> চাপলে নবায়নের পর্দা আসে। কেনা বা নবায়নের জন্য ই-মেইলে যোগাযোগ করুন: <b>support@geckoX.net</b>। <b>ই-মেইল করুন</b> চাপলে Gmail-এ নতুন মেইল (ঠিকানা, বিষয় ও দোকানের নাম বসানো) খোলে। কী পেলে <b>লাইসেন্স কী দিন</b> চাপুন।</p>
+  <figure class="shot"><a href="img/lic-renew.webp" class="zoom" aria-label="বড় করে দেখুন"><img src="img/lic-renew-sm.webp" srcset="img/lic-renew-sm.webp 760w, img/lic-renew.webp 1366w" sizes="(min-width: 1180px) 860px, 94vw" width="1366" height="716" loading="lazy" decoding="async" alt="TeleX Pro কিনুন / নবায়ন — &quot;লাইসেন্স কী দিন&quot; ও &quot;ই-মেইল করুন&quot;"></a><figcaption>TeleX Pro কিনুন / নবায়ন — "লাইসেন্স কী দিন" ও "ই-মেইল করুন"</figcaption></figure>
+</section>
+
+<section id="demo" data-nav="ডেমো কপি" data-group="রিপোর্ট ও সেটিংস" data-color="#B91C1C">
+  <h2>ডেমো কপি</h2>
+  <p>ডেমো ফাইলে ৩ মাসের নমুনা তথ্য থাকে। ৭ দিন সব কাজ চালিয়ে দেখা যায়; প্রিন্ট ও PDF-এ "ডেমো কপি" জলছাপ থাকে।</p>
+  <div class="tbl"><table>
+    <tr><th>ব্যবহারকারী</th><th>পিন</th></tr>
+    <tr><td>মালিক</td><td><kbd>1234</kbd></td></tr>
+    <tr><td>কর্মচারী</td><td><kbd>5678</kbd></td></tr>
+  </table></div>
+  <p><b>সেটিংস → ডেমো তথ্য নতুন করে</b> চাপলে নমুনা তথ্য আবার তৈরি হয়। ৭ দিন পর শুধু দেখা যায়; কিনতে <b>কিনুন</b> চাপুন।</p>
+</section>
+
+<section id="faq" data-nav="সাধারণ প্রশ্ন ও সমস্যা" data-group="সাহায্য" data-color="#0369A1">
+  <h2>সাধারণ প্রশ্ন ও সমস্যার সমাধান</h2>
+  <details><summary>ফাইল খুললে কোনো বোতাম কাজ করে না।</summary><p>ম্যাক্রো বন্ধ আছে। উপরের হলুদ দাগে <b>Enable Content</b> চাপুন। লাল দাগে "blocked" লেখা থাকলে ফাইলে রাইট ক্লিক → Properties → <b>Unblock</b> → OK, তারপর আবার খুলুন। <a href="#install">বিস্তারিত</a></p></details>
+  <details><summary>বাংলা লেখা ভাঙা বা চারকোনা বাক্স দেখাচ্ছে।</summary><p><code>Install_Fonts.bat</code> চালিয়ে ফন্ট বসান, তারপর Excel বন্ধ করে আবার খুলুন।</p></details>
+  <details><summary>"যথেষ্ট ব্যালান্স নেই" বলে সেভ হচ্ছে না।</summary><p>প্রোগ্রামের হিসাবে ওই ওয়ালেট বা ক্যাশে টাকা কম। আগে <a href="#transfer">ব্যালান্স কেনা</a> এন্ট্রি দিন, অথবা মোবাইলের সাথে না মিললে <a href="#mfs-recon">ওয়ালেট ব্যালান্স মেলানো</a> করুন।</p></details>
+  <details><summary>ভুল এন্ট্রি দিয়ে ফেলেছি।</summary><p>এন্ট্রিটি খুলে <b>বাতিল করুন</b>, কারণ লিখুন, তারপর সঠিক এন্ট্রি দিন। <a href="#cancel">বিস্তারিত</a></p></details>
+  <details><summary>দিন বন্ধ করার পর একটা এন্ট্রি বাকি ছিল।</summary><p>মালিক <b>দিন শেষ → বন্ধ দিন খুলুন (মালিক)</b> দিয়ে দিনটি খুলবেন, এন্ট্রি দেবেন, তারপর আবার দিন শেষ করবেন।</p></details>
+  <details><summary>কর্মচারী লাভ দেখতে পারছেন না।</summary><p>এটাই নিয়ম। মালিক চাইলে <b>সেটিংস → ব্যবহারকারী ও পিন</b> থেকে "লাভ দেখা" অনুমতি দিতে পারেন।</p></details>
+  <details><summary>পিন ভুলে গেছি।</summary><p>কর্মচারীর পিন মালিক <b>সেটিংস → ব্যবহারকারী ও পিন</b> থেকে বদলে দিতে পারেন। মালিকের পিন ভুলে গেলে support@geckoX.net-এ যোগাযোগ করুন।</p></details>
+  <details><summary>নতুন কম্পিউটারে নিতে চাই।</summary><p>পুরনো কম্পিউটারে <b>লাইসেন্স → নিষ্ক্রিয় করুন</b> চাপুন। ফাইলটি (আর <code>TeleX_Pro_Backup</code> ফোল্ডার) নতুন কম্পিউটারে কপি করুন, ফন্ট বসান, খুলে লাইসেন্স কী দিয়ে সক্রিয় করুন। পুরনো কম্পিউটার নষ্ট হলে <b>ডিভাইস রিসেট অনুরোধ</b>।</p></details>
+  <details><summary>ইন্টারনেট না থাকলে কি চলবে?</summary><p>হ্যাঁ। শুধু ৭ দিনে একবার ইন্টারনেটে যুক্ত হয়ে ফাইল খুলুন বা <b>এখনই যাচাই</b> চাপুন।</p></details>
+</section>
+
+<section id="glossary" data-nav="শব্দের অর্থ" data-group="সাহায্য" data-color="#566173">
+  <h2>শব্দের অর্থ</h2>
+  <div class="tbl"><table>
+    <tr><th>শব্দ</th><th>অর্থ</th></tr>
+    <tr><td>ওয়ালেট</td><td>বিকাশ, নগদ, রকেট, উপায়ের এজেন্ট অ্যাকাউন্ট</td></tr>
+    <tr><td>অপারেটর</td><td>জিপি, রবি, বাংলালিংক, এয়ারটেল, টেলিটক, স্কিটো — ফ্লেক্সিলোডের ব্যালান্স</td></tr>
+    <tr><td>হিসাব</td><td>যেখানে টাকা থাকে: ক্যাশ, প্রতিটি ওয়ালেট, অপারেটর ও ব্যাংক</td></tr>
+    <tr><td>TrxID</td><td>ট্রানজেকশন আইডি — মোবাইলের এসএমএসে আসা লেনদেনের নম্বর</td></tr>
+    <tr><td>কমিশন</td><td>প্রতিটি লেনদেনে আপনার আয়; রেট অনুযায়ী নিজে হিসাব হয়</td></tr>
+    <tr><td>সমন্বয়</td><td>হিসাব আর আসল টাকার পার্থক্য মেলানোর এন্ট্রি</td></tr>
+    <tr><td>দিন বন্ধ (লক)</td><td>দিন শেষের পর সেই দিনের এন্ট্রি আর বদলানো যায় না</td></tr>
+    <tr><td>গড় কেনা দাম</td><td>একই পণ্য বিভিন্ন দামে কিনলে সবগুলোর গড়; লাভ এটা দিয়ে হিসাব হয়</td></tr>
+    <tr><td>অডিট</td><td>কে কখন কী করেছেন তার লিখিত ইতিহাস</td></tr>
+  </table></div>
+</section>
+
+<section id="support" data-nav="সাপোর্ট" data-group="সাহায্য" data-color="#02782D">
+  <div class="hero" style="padding-bottom:30px">
+    <span class="tag">সাহায্য দরকার?</span>
+    <h1 style="font-size:30px">আমরা আছি আপনার পাশে</h1>
+    <p>যেকোনো প্রশ্ন, লাইসেন্স কেনা বা নবায়নের জন্য ই-মেইল করুন। ই-মেইলে আপনার দোকানের নাম ও লাইসেন্স পর্দার ডিভাইস আইডি লিখলে দ্রুত সাহায্য পাবেন।</p>
+    <div class="cta" style="margin-bottom:0"><a class="btn pri" href="mailto:support@geckoX.net">✉ support@geckoX.net</a><a class="btn sec" href="#top">↑ উপরে যান</a></div>
+  </div>
+</section>
+
+</div></main>
+<footer><div class="wrap">
+  <span>© GeckoX Technology · TeleX Pro v2.0.0 ইউজার ম্যানুয়াল</span>
+  <span>সাপোর্ট: <a href="mailto:support@geckoX.net">support@geckoX.net</a></span>
+</div></footer>
+<button class="totop" id="toTop" aria-label="উপরে যান">↑</button>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="ছবি"><button aria-label="বন্ধ">✕</button><img alt=""></div>
+<script>
+(function(){
+  var root=document.documentElement, body=document.body;
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  var t=store('tx-theme'); if(t==='dark'||t==='light') root.setAttribute('data-theme',t);
+  document.getElementById('themeBtn').onclick=function(){
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    var n=dark?'light':'dark'; root.setAttribute('data-theme',n); store('tx-theme',n);
+  };
+  document.getElementById('menuBtn').onclick=function(){body.classList.toggle('nav-open')};
+  document.getElementById('scrim').onclick=function(){body.classList.remove('nav-open')};
+  var links=[].slice.call(document.querySelectorAll('.sidebar a'));
+  links.forEach(function(a){a.addEventListener('click',function(){body.classList.remove('nav-open')})});
+
+  // search: match section text, filter the sidebar, Enter jumps to the first hit
+  var secs=links.map(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));return {a:a,li:a.parentNode,t:s?s.textContent.toLowerCase():''}});
+  var q=document.getElementById('q'), noHit=document.getElementById('noHit');
+  if(innerWidth<640) q.placeholder='খুঁজুন…';
+  q.addEventListener('input',function(){
+    var v=q.value.trim().toLowerCase(), any=false;
+    secs.forEach(function(s){var hit=!v||s.t.indexOf(v)>=0; s.li.classList.toggle('hide',!hit); any=any||hit});
+    document.querySelectorAll('.nav-group').forEach(function(g){var ul=g.nextElementSibling; g.style.display=ul&&ul.querySelector('li:not(.hide)')?'':'none'});
+    noHit.style.display=any?'none':'block';
+    if(v&&innerWidth<=1000) body.classList.add('nav-open');
+  });
+  q.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){var f=secs.filter(function(s){return !s.li.classList.contains('hide')})[0]; if(f){location.hash=f.a.getAttribute('href'); body.classList.remove('nav-open')}}
+    if(e.key==='Escape'){q.value='';q.dispatchEvent(new Event('input'));q.blur()}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
+
+  // highlight the section in view
+  if('IntersectionObserver' in window){
+    var byId={}; links.forEach(function(a){byId[a.getAttribute('href').slice(1)]=a});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(l){l.classList.remove('active')});var a=byId[en.target.id];if(a){a.classList.add('active');var sb=document.getElementById('sidebar'),y=a.offsetTop;if(y<sb.scrollTop+40||y>sb.scrollTop+sb.clientHeight-60)sb.scrollTop=y-sb.clientHeight/3}}})},{rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('section[id]').forEach(function(s){io.observe(s)});
+  }
+  // back to top
+  var tt=document.getElementById('toTop');
+  addEventListener('scroll',function(){tt.classList.toggle('show',scrollY>900)},{passive:true});
+  tt.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+  // lightbox
+  var lb=document.getElementById('lb'), lbi=lb.querySelector('img');
+  document.addEventListener('click',function(e){
+    var z=e.target.closest&&e.target.closest('a.zoom'); if(!z)return;
+    e.preventDefault(); lbi.src=z.getAttribute('href'); lbi.alt=z.querySelector('img').alt; lb.classList.add('open');
+  });
+  function close(){lb.classList.remove('open');lbi.removeAttribute('src')}
+  lb.onclick=close; document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
+</body>
+</html>
